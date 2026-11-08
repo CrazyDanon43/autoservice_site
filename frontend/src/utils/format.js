@@ -19,6 +19,10 @@ export function formatTime(iso) {
   return new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 }
 
+export function formatTimeString(time) {
+  return String(time || '').slice(0, 5);
+}
+
 export function formatDateShort(iso) {
   return new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso));
 }

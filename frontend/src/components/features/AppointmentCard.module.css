@@ -1,0 +1,44 @@
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.service a {
+  color: var(--color-text);
+}
+
+.service a:hover {
+  color: var(--color-accent);
+}
+
+.meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
