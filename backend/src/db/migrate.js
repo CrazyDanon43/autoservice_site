@@ -45,7 +45,7 @@ CREATE INDEX IF NOT EXISTS idx_appointments_date ON appointments (slot_date);
 
 CREATE TABLE IF NOT EXISTS telegram_links (
   id SERIAL PRIMARY KEY,
-  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
   chat_id BIGINT NOT NULL UNIQUE,
   linked_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -60,8 +60,20 @@ CREATE TABLE IF NOT EXISTS telegram_codes (
 );
 `;
 
+// Для уже существующих баз, где уникального индекса на user_id не было
+const ensureUserUnique = `
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'telegram_links_user_id_key') THEN
+    ALTER TABLE telegram_links ADD CONSTRAINT telegram_links_user_id_key UNIQUE (user_id);
+  END IF;
+END
+$$;
+`;
+
 export async function migrate() {
   await pool.query(schema);
+  await pool.query(ensureUserUnique);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
