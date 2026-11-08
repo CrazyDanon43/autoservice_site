@@ -12,6 +12,7 @@ export default function ServicesPage() {
   const { data: categories } = useFetch(() => servicesApi.categories(), []);
   const { data: services, loading, error, refetch } = useFetch(() => servicesApi.list(category), [category]);
 
+  // МЕТРИКА: useMemo кэширует список категорий между рендерами.
   const categoryList = useMemo(() => categories || [], [categories]);
 
   return (

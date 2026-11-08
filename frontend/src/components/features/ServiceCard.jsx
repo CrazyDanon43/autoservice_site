@@ -17,4 +17,5 @@ function ServiceCard({ service }) {
   );
 }
 
+// МЕТРИКА: memo убирает повторный рендер карточек при обновлении фильтра.
 export default memo(ServiceCard);

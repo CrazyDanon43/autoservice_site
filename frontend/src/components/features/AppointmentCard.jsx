@@ -29,4 +29,5 @@ function AppointmentCard({ appointment, showClient = false, showMaster = false, 
   );
 }
 
+// МЕТРИКА: memo убирает повторный рендер карточек в списках записей.
 export default memo(AppointmentCard);

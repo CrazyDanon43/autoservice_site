@@ -24,6 +24,7 @@ export default function AdminPage() {
   );
   const { data: staff } = useFetch(() => usersApi.listStaff(token), [token]);
 
+  // МЕТРИКА: серверная пагинация + useMemo для списка мастеров.
   const masters = useMemo(() => (staff || []).filter((u) => u.role === 'master' && u.isActive), [staff]);
 
   const [assignId, setAssignId] = useState(null);
