@@ -1,0 +1,26 @@
+.card {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: 14px;
+  margin: 0;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
