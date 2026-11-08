@@ -5,6 +5,7 @@ import { migrate } from './db/migrate.js';
 import { ensureSeedIfEmpty } from './db/seed.js';
 import apiRoutes from './routes/index.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import { startBot } from './bot/index.js';
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(errorHandler);
 async function main() {
   await migrate();
   await ensureSeedIfEmpty();
+  startBot();
   app.listen(config.port, () => {
     console.log('API запущен на порту ' + config.port);
   });

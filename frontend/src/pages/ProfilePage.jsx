@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
 import { appointmentsApi } from '../api/appointments.js';
 import AppointmentCard from '../components/features/AppointmentCard.jsx';
+import TelegramLink from '../components/features/TelegramLink.jsx';
 import Button from '../components/ui/Button.jsx';
 import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
@@ -40,6 +41,8 @@ export default function ProfilePage() {
         <p className={styles.email}>{user.email}</p>
         {user.phone && <p className={styles.email}>{user.phone}</p>}
       </div>
+
+      <TelegramLink />
 
       <h2>Мои записи</h2>
       {cancelError && <p className={styles.error}>{cancelError}</p>}

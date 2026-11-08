@@ -1,51 +1,13 @@
 import { pool } from '../db/pool.js';
 import { createAppointment } from '../services/appointment.service.js';
 import { HttpError } from '../utils/httpError.js';
-
-const APPOINTMENT_SELECT = [
-  'SELECT a.id, a.client_id, a.service_id, a.master_id,',
-  'a.slot_date::text AS slot_date, a.start_time, a.end_time, a.status, a.car_model, a.notes,',
-  's.name AS service_name, s.price_rub, s.duration_minutes,',
-  'c.full_name AS client_name,',
-  'm.full_name AS master_name',
-  'FROM appointments a',
-  'JOIN services s ON s.id = a.service_id',
-  'JOIN users c ON c.id = a.client_id',
-  'LEFT JOIN users m ON m.id = a.master_id',
-].join(' ');
-
-function mapAppointment(row) {
-  return {
-    id: row.id,
-    clientId: row.client_id,
-    serviceId: row.service_id,
-    masterId: row.master_id,
-    slotDate: row.slot_date,
-    startTime: row.start_time,
-    endTime: row.end_time,
-    status: row.status,
-    carModel: row.car_model,
-    notes: row.notes,
-    serviceName: row.service_name,
-    priceRub: row.price_rub,
-    durationMinutes: row.duration_minutes,
-    clientName: row.client_name,
-    masterName: row.master_name,
-  };
-}
-
-async function fetchMapped(id) {
-  const { rows } = await pool.query(APPOINTMENT_SELECT + ' WHERE a.id = $1', [id]);
-  return rows.length ? mapAppointment(rows[0]) : null;
-}
-
-async function findRaw(id) {
-  const { rows } = await pool.query(
-    "SELECT id, client_id, service_id, master_id, slot_date::text AS slot_date, start_time, end_time, status, car_model, notes FROM appointments WHERE id = $1",
-    [id]
-  );
-  return rows[0] || null;
-}
+import {
+  APPOINTMENT_SELECT,
+  fetchAppointment,
+  findRawAppointment,
+  mapAppointment,
+} from '../services/appointment.query.js';
+import { notifyAssigned, notifyCancelled, notifyCreated, notifyStatusChanged } from '../services/telegram.service.js';
 
 export async function create(req, res, next) {
   try {
@@ -64,7 +26,8 @@ export async function create(req, res, next) {
       carModel,
       notes,
     });
-    const appointment = await fetchMapped(created.id);
+    const appointment = await fetchAppointment(created.id);
+    notifyCreated(appointment);
     res.status(201).json(appointment);
   } catch (err) {
     next(err);
@@ -131,7 +94,7 @@ export async function listAll(req, res, next) {
 
 export async function getById(req, res, next) {
   try {
-    const appointment = await fetchMapped(req.params.id);
+    const appointment = await fetchAppointment(req.params.id);
     if (!appointment) throw new HttpError(404, 'Запись не найдена');
 
     const role = req.user.role;
@@ -146,7 +109,7 @@ export async function getById(req, res, next) {
 
 export async function cancel(req, res, next) {
   try {
-    const appt = await findRaw(req.params.id);
+    const appt = await findRawAppointment(req.params.id);
     if (!appt) throw new HttpError(404, 'Запись не найдена');
 
     const role = req.user.role;
@@ -159,7 +122,9 @@ export async function cancel(req, res, next) {
     }
 
     await pool.query("UPDATE appointments SET status = 'cancelled', updated_at = now() WHERE id = $1", [appt.id]);
-    res.json(await fetchMapped(appt.id));
+    const appointment = await fetchAppointment(appt.id);
+    notifyCancelled(appointment);
+    res.json(appointment);
   } catch (err) {
     next(err);
   }
@@ -171,7 +136,7 @@ export async function updateStatus(req, res, next) {
     const allowed = ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled'];
     if (!allowed.includes(status)) throw new HttpError(400, 'Некорректный статус');
 
-    const appt = await findRaw(req.params.id);
+    const appt = await findRawAppointment(req.params.id);
     if (!appt) throw new HttpError(404, 'Запись не найдена');
 
     const role = req.user.role;
@@ -184,7 +149,10 @@ export async function updateStatus(req, res, next) {
     }
 
     await pool.query('UPDATE appointments SET status = $1, updated_at = now() WHERE id = $2', [status, appt.id]);
-    res.json(await fetchMapped(appt.id));
+    const appointment = await fetchAppointment(appt.id);
+    if (status === 'cancelled') notifyCancelled(appointment);
+    else notifyStatusChanged(appointment);
+    res.json(appointment);
   } catch (err) {
     next(err);
   }
@@ -192,7 +160,7 @@ export async function updateStatus(req, res, next) {
 
 export async function assignMaster(req, res, next) {
   try {
-    const appt = await findRaw(req.params.id);
+    const appt = await findRawAppointment(req.params.id);
     if (!appt) throw new HttpError(404, 'Запись не найдена');
     if (appt.status === 'cancelled' || appt.status === 'completed') {
       throw new HttpError(400, 'Этой записи нельзя назначить мастера');
@@ -226,7 +194,9 @@ export async function assignMaster(req, res, next) {
         [targetId, appt.id]
       );
       await client.query('COMMIT');
-      res.json(await fetchMapped(updated.rows[0].id));
+      const appointment = await fetchAppointment(updated.rows[0].id);
+      notifyAssigned(appointment);
+      res.json(appointment);
     } catch (err) {
       await client.query('ROLLBACK');
       throw err;
