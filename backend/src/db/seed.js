@@ -25,15 +25,21 @@ const servicesSeed = [
   { name: 'Замена аккумулятора', category: 'Электрика', description: 'Демонтаж старого и установка нового аккумулятора.', price_rub: 500, duration_minutes: 30 },
 ];
 
-function dateAt(daysFromNow, hour, minute = 0) {
+function dateISO(daysFromNow) {
   const d = new Date();
   d.setDate(d.getDate() + daysFromNow);
-  d.setHours(hour, minute, 0, 0);
-  return d;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
 }
 
-function addMinutes(date, minutes) {
-  return new Date(date.getTime() + minutes * 60000);
+function endTime(startTime, durationMinutes) {
+  const parts = startTime.split(':').map(Number);
+  const total = parts[0] * 60 + parts[1] + durationMinutes;
+  const hh = String(Math.floor(total / 60)).padStart(2, '0');
+  const mm = String(total % 60).padStart(2, '0');
+  return hh + ':' + mm + ':00';
 }
 
 export async function ensureSeedIfEmpty() {
@@ -71,19 +77,18 @@ export async function ensureSeedIfEmpty() {
     const byName = (name) => insertedServices.find((s) => s.name === name);
 
     const appointments = [
-      { client: client1, service: byName('Замена масла и масляного фильтра'), master: master1, start: dateAt(1, 10), status: 'confirmed', car: 'Toyota Camry 2020' },
-      { client: client2, service: byName('Шиномонтаж (4 колеса)'), master: master2, start: dateAt(1, 13), status: 'pending', car: 'Kia Rio 2019' },
-      { client: client1, service: byName('Компьютерная диагностика двигателя'), master: master1, start: dateAt(2, 12), status: 'in_progress', car: 'Toyota Camry 2020' },
-      { client: client2, service: byName('Замена тормозных колодок'), master: master2, start: dateAt(3, 15), status: 'pending', car: 'Kia Rio 2019' },
-      { client: client1, service: byName('Сход-развал'), master: master1, start: dateAt(-1, 11), status: 'completed', car: 'Toyota Camry 2020' },
-      { client: client2, service: byName('Диагностика подвески'), master: master2, start: dateAt(-3, 10), status: 'cancelled', car: 'Kia Rio 2019' },
+      { client: client1, service: byName('Замена масла и масляного фильтра'), master: master1, date: dateISO(1), time: '10:00:00', status: 'confirmed', car: 'Toyota Camry 2020' },
+      { client: client2, service: byName('Шиномонтаж (4 колеса)'), master: master2, date: dateISO(1), time: '13:00:00', status: 'pending', car: 'Kia Rio 2019' },
+      { client: client1, service: byName('Компьютерная диагностика двигателя'), master: master1, date: dateISO(2), time: '12:00:00', status: 'in_progress', car: 'Toyota Camry 2020' },
+      { client: client2, service: byName('Замена тормозных колодок'), master: master2, date: dateISO(3), time: '15:00:00', status: 'pending', car: 'Kia Rio 2019' },
+      { client: client1, service: byName('Сход-развал'), master: master1, date: dateISO(-1), time: '11:00:00', status: 'completed', car: 'Toyota Camry 2020' },
+      { client: client2, service: byName('Диагностика подвески'), master: master2, date: dateISO(-3), time: '10:00:00', status: 'cancelled', car: 'Kia Rio 2019' },
     ];
 
     for (const a of appointments) {
-      const end = addMinutes(a.start, a.service.duration_minutes);
       await client.query(
-        'INSERT INTO appointments (client_id, service_id, master_id, start_at, end_at, status, car_model) VALUES ($1, $2, $3, $4, $5, $6, $7)',
-        [a.client.id, a.service.id, a.master.id, a.start, end, a.status, a.car]
+        'INSERT INTO appointments (client_id, service_id, master_id, slot_date, start_time, end_time, status, car_model) VALUES ($1, $2, $3, $4::date, $5::time, $6::time, $7, $8)',
+        [a.client.id, a.service.id, a.master.id, a.date, a.time, endTime(a.time, a.service.duration_minutes), a.status, a.car]
       );
     }
 

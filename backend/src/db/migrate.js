@@ -29,8 +29,9 @@ CREATE TABLE IF NOT EXISTS appointments (
   client_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   service_id INTEGER NOT NULL REFERENCES services(id) ON DELETE RESTRICT,
   master_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
-  start_at TIMESTAMPTZ NOT NULL,
-  end_at TIMESTAMPTZ NOT NULL,
+  slot_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'in_progress', 'completed', 'cancelled')),
   car_model TEXT,
   notes TEXT,
@@ -38,8 +39,9 @@ CREATE TABLE IF NOT EXISTS appointments (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_appointments_master_start ON appointments (master_id, start_at);
-CREATE INDEX IF NOT EXISTS idx_appointments_client_start ON appointments (client_id, start_at);
+CREATE INDEX IF NOT EXISTS idx_appointments_master_date ON appointments (master_id, slot_date, start_time);
+CREATE INDEX IF NOT EXISTS idx_appointments_client_date ON appointments (client_id, slot_date);
+CREATE INDEX IF NOT EXISTS idx_appointments_date ON appointments (slot_date);
 
 CREATE TABLE IF NOT EXISTS telegram_links (
   id SERIAL PRIMARY KEY,
