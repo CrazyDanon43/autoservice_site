@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DanonService — рабочая доска</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">D</span> DanonService</a>
+    <nav class="nav"><a class="nav-link active" href="master.html">Рабочий кабинет</a></nav>
+    <div class="header-actions">
+      <a class="nav-link" href="all-pages.html">Все экраны</a>
+      <button class="theme-toggle" type="button" data-theme-toggle>Тёмная тема</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <h1>Рабочая доска</h1>
+  <p class="muted" style="margin:0 0 16px">Перетаскивайте заказы между колонками, чтобы менять статус.</p>
+  <div class="kanban">
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>Ожидает</h2><span class="kanban-count">1</span></div>
+      <div class="kanban-card"><h3>Шиномонтаж (4 колеса)</h3><p class="muted">11 ноября · 13:00</p><p class="muted">Клиент: Мария Ковалёва</p><div class="kanban-card-foot"><span class="price">3 000 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>Подтверждена</h2><span class="kanban-count">2</span></div>
+      <div class="kanban-card"><h3>Замена масла и масляного фильтра</h3><p class="muted">10 ноября · 10:00</p><p class="muted">Клиент: Алексей Смирнов</p><div class="kanban-card-foot"><span class="price">2 500 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+      <div class="kanban-card"><h3>Замена тормозных колодок</h3><p class="muted">11 ноября · 15:00</p><p class="muted">Клиент: Мария Ковалёва</p><div class="kanban-card-foot"><span class="price">3 500 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>В работе</h2><span class="kanban-count">1</span></div>
+      <div class="kanban-card"><h3>Компьютерная диагностика двигателя</h3><p class="muted">11 ноября · 12:00</p><p class="muted">Клиент: Алексей Смирнов</p><div class="kanban-card-foot"><span class="price">2 000 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>Выполнена</h2><span class="kanban-count">1</span></div>
+      <div class="kanban-card"><h3>Сход-развал</h3><p class="muted">08 ноября · 11:00</p><p class="muted">Клиент: Алексей Смирнов</p><div class="kanban-card-foot"><span class="price">2 200 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p class="muted">DanonService · г. Москва, ул. Автозаводская, 12 · +7 (495) 000-00-00 · Пн–Сб, 09:00–18:00</p>
+  </div>
+</footer>
+<script src="assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DanonService — сотрудники</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">D</span> DanonService</a>
+    <nav class="nav"><a class="nav-link active" href="admin.html">Админка</a></nav>
+    <div class="header-actions">
+      <a class="nav-link" href="all-pages.html">Все экраны</a>
+      <button class="theme-toggle" type="button" data-theme-toggle>Тёмная тема</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="card-head" style="margin-bottom:16px"><h1 style="margin:0">Сотрудники</h1><button class="btn btn-primary" type="button">Добавить сотрудника</button></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ФИО</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Доступ</th><th>Действия</th></tr></thead>
+      <tbody>
+        <tr><td>Администратор Системы</td><td>admin@autoservice.ru</td><td>+7 900 000-00-01</td><td>Администратор</td><td>Активен</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Заблокировать</button></td></tr>
+        <tr><td>Иван Петров</td><td>master@autoservice.ru</td><td>+7 900 000-00-02</td><td>Мастер</td><td>Активен</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Заблокировать</button></td></tr>
+        <tr><td>Менеджер Сервиса</td><td>manager@autoservice.ru</td><td>+7 900 000-00-06</td><td>Менеджер</td><td>Активен</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Заблокировать</button></td></tr>
+        <tr><td>Пётр Соколов</td><td>master2@autoservice.ru</td><td>+7 900 000-00-03</td><td>Мастер</td><td>Заблокирован</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-secondary btn-sm" type="button">Разблокировать</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:24px;max-width:520px">
+    <h2 style="font-size:16px">Новый сотрудник</h2>
+    <form class="form-stack">
+      <label class="field"><span class="label">ФИО</span><input class="input" type="text" /></label>
+      <label class="field"><span class="label">Email</span><input class="input" type="email" /></label>
+      <label class="field"><span class="label">Телефон</span><input class="input" type="tel" /></label>
+      <label class="field"><span class="label">Роль</span><select class="select"><option>Мастер</option><option>Менеджер</option><option>Администратор</option></select></label>
+      <label class="field"><span class="label">Пароль</span><input class="input" type="password" /></label>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start">Сохранить</button>
+    </form>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p class="muted">DanonService · г. Москва, ул. Автозаводская, 12 · +7 (495) 000-00-00 · Пн–Сб, 09:00–18:00</p>
+  </div>
+</footer>
+<script src="assets/theme.js"></script>
+</body>
+</html>

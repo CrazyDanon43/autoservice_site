@@ -30,9 +30,9 @@
 
 ## HTML-макеты для Figma
 
-В корне проекта лежит папка figma-mockups/ — статические макеты всех 14 экранов.
-Откройте figma-mockups/index.html: сверху переключатель экранов, в шапке — светлая/тёмная тема.
-Прямые ссылки: figma-mockups/index.html#home, #services, #master, #admin и т. д.
+В корне проекта лежит папка figma-mockups/ — отдельные HTML-файлы на каждый экран (14 страниц + галерея).
+Откройте figma-mockups/index.html (главная) или figma-mockups/all-pages.html (список всех экранов).
+Общие стили — figma-mockups/assets/styles.css, тема — assets/theme.js.
 
 ## Запуск через Docker
 

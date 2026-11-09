@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DanonService — детали записи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">D</span> DanonService</a>
+    <nav class="nav"><a class="nav-link" href="services.html">Услуги</a><a class="nav-link" href="booking.html">Запись</a><a class="nav-link" href="profile.html">Кабинет</a></nav>
+    <div class="header-actions">
+      <a class="nav-link" href="all-pages.html">Все экраны</a>
+      <button class="theme-toggle" type="button" data-theme-toggle>Тёмная тема</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="card" style="padding:24px">
+    <div class="card-head"><h1 style="margin:0;font-size:22px">Замена масла и масляного фильтра</h1><span class="badge badge-confirmed">Подтверждена</span></div>
+    <dl class="dl" style="margin-top:16px">
+      <div class="dl-row"><dt>Дата</dt><dd>10 ноября 2026</dd></div>
+      <div class="dl-row"><dt>Время</dt><dd>10:00 — 11:00</dd></div>
+      <div class="dl-row"><dt>Стоимость</dt><dd>3 500 ₽ <span class="badge badge-confirmed" style="margin-left:8px">итоговая</span></dd></div>
+      <div class="dl-row"><dt>Клиент</dt><dd>Алексей Смирнов</dd></div>
+      <div class="dl-row"><dt>Мастер</dt><dd>Иван Петров</dd></div>
+      <div class="dl-row"><dt>Автомобиль</dt><dd>Toyota Camry 2020</dd></div>
+    </dl>
+
+    <div class="card" style="background:var(--surface-alt);margin-bottom:16px">
+      <div class="card-head"><strong>Итоговая цена</strong></div>
+      <div class="hero-actions" style="margin-top:8px"><input class="input" style="max-width:120px" type="number" placeholder="3500" /><button class="btn btn-primary btn-sm" type="button">Сохранить цену</button></div>
+      <p class="muted" style="margin:8px 0 0;font-size:12px">Пусто — вернуть базовую цену услуги.</p>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="button">Подтвердить</button>
+      <button class="btn btn-secondary" type="button">В работу</button>
+      <button class="btn btn-danger" type="button">Отменить запись</button>
+    </div>
+
+    <h2 style="margin-top:24px;font-size:16px">Комментарии</h2>
+    <div class="comment">
+      <div class="comment-meta"><span><strong>Иван Петров</strong> · Мастер</span><span>09.11.2026, 14:20</span></div>
+      <p style="margin:0">Нужна замена тормозных дисков, износ критический.</p>
+      <p style="margin:6px 0 0;font-weight:600;color:var(--accent)">Доп. работы: 1 000 ₽</p>
+      <div class="hero-actions" style="margin-top:8px"><span class="badge badge-confirmed">Требует согласования</span><button class="btn btn-primary btn-sm" type="button">Согласен</button><button class="btn btn-danger btn-sm" type="button">Отказаться</button></div>
+    </div>
+    <p style="margin-top:16px"><a href="profile.html">Назад</a></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p class="muted">DanonService · г. Москва, ул. Автозаводская, 12 · +7 (495) 000-00-00 · Пн–Сб, 09:00–18:00</p>
+  </div>
+</footer>
+<script src="assets/theme.js"></script>
+</body>
+</html>
