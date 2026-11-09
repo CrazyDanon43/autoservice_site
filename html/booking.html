@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DanonService — запись</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body><header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">D</span> DanonService</a>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link" href="services.html">Услуги</a>
+      <a class="nav-link active" href="booking.html">Запись</a>
+      <a class="nav-link" href="profile.html">Кабинет</a>
+      <a class="nav-link" href="master.html">Рабочий кабинет</a>
+      <a class="nav-link" href="manager.html">Менеджер</a>
+      <a class="nav-link" href="admin.html">Админка</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle>Тёмная тема</button>
+      <a class="nav-link" href="login.html">Войти</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <h1>Запись на обслуживание</h1>
+  <form class="form-stack" style="max-width:720px">
+    <label class="field"><span class="label">Услуга</span>
+      <select class="select"><option>Замена масла и масляного фильтра — 2 500 ₽</option><option>Диагностика подвески — 1 500 ₽</option><option>Шиномонтаж (4 колеса) — 3 000 ₽</option></select>
+    </label>
+    <fieldset class="card" style="margin:0">
+      <legend class="label" style="padding:0 6px">Дата</legend>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-sm" type="button">пн, 10 ноября</button>
+        <button class="btn btn-secondary btn-sm" type="button">вт, 11 ноября</button>
+        <button class="btn btn-secondary btn-sm" type="button">ср, 12 ноября</button>
+        <button class="btn btn-secondary btn-sm" type="button">чт, 13 ноября</button>
+      </div>
+    </fieldset>
+    <fieldset class="card" style="margin:0">
+      <legend class="label" style="padding:0 6px">Время</legend>
+      <div class="hero-actions">
+        <button class="btn btn-secondary btn-sm" type="button">09:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">10:00</button>
+        <button class="btn btn-primary btn-sm" type="button">11:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">13:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">15:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">16:00</button>
+      </div>
+    </fieldset>
+    <label class="field"><span class="label">Автомобиль</span><input class="input" type="text" placeholder="Например, Toyota Camry 2020" /></label>
+    <label class="field"><span class="label">Комментарий</span><textarea class="textarea" rows="3" placeholder="Что нужно учесть"></textarea></label>
+    <button class="btn btn-primary" type="submit" style="align-self:flex-start">Подтвердить запись</button>
+  </form>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p class="muted">DanonService · г. Москва, ул. Автозаводская, 12 · +7 (495) 000-00-00 · Пн–Сб, 09:00–18:00</p>
+  </div>
+</footer>
+<script src="assets/theme.js"></script>
+</body>
+</html>

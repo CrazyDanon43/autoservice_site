@@ -28,6 +28,11 @@
     docs/       — TZ.md, metrics.md, ux-research.md
     scripts/    — bundle-size.mjs
 
+## HTML-макеты страниц
+
+В папке html/ лежат статические HTML-версии всех страниц (для дизайна и импорта в Figma).
+Откройте html/index.html — главная, или html/all-pages.html — список всех макетов.
+
 ## Запуск через Docker
 
     cp .env.example .env
