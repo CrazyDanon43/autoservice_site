@@ -1,4 +1,4 @@
-/* Button.module.css */
+/* Button */
 .btbutton {
   display: inline-flex;
   align-items: center;
@@ -6,21 +6,23 @@
   gap: 8px;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   text-decoration: none;
-  color: #ffffff;
   line-height: 1.2;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .btbutton:disabled {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .btprimary {
   background: var(--color-accent);
+  color: #ffffff;
 }
 
 .btprimary:hover:not(:disabled) {
@@ -28,22 +30,25 @@
 }
 
 .btsecondary {
-  background: var(--color-surface);
+  background: transparent;
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-text);
 }
 
 .btsecondary:hover:not(:disabled) {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
 .btdanger {
-  background: var(--color-danger);
+  background: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
 }
 
 .btdanger:hover:not(:disabled) {
-  background: #991b1b;
+  background: var(--color-danger);
+  color: #ffffff;
 }
 
 .btghost {
@@ -53,45 +58,47 @@
 
 .btghost:hover:not(:disabled) {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .btsm {
-  padding: 6px 12px;
-  font-size: 14px;
+  padding: 7px 12px;
+  font-size: 12px;
 }
 
 .btmd {
-  padding: 10px 16px;
-  font-size: 15px;
+  padding: 11px 18px;
+  font-size: 14px;
 }
 
 .btlg {
-  padding: 12px 20px;
-  font-size: 16px;
+  padding: 14px 22px;
+  font-size: 15px;
 }
 
 .btloading {
   pointer-events: none;
 }
 
-
-/* Field.module.css */
+/* Field */
 .fdfield {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 4px;
+  gap: 7px;
+  margin-bottom: 6px;
 }
 
 .fdlabel {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .fdcontrol {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   font: inherit;
@@ -101,42 +108,41 @@
 }
 
 .fdcontrol:focus {
-  outline: none;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
   border-color: var(--color-accent);
 }
 
-.fdcontrol.invalid {
+.fdinvalid {
   border-color: var(--color-danger);
 }
 
 .fderror {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--color-danger);
 }
 
-
-/* Card.module.css */
+/* Card */
 .cdcard {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 20px;
 }
 
-
-/* Spinner.module.css */
+/* Spinner */
 .spwrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: 40px;
 }
 
 .spspinner {
   display: inline-block;
-  width: 24px;
-  height: 24px;
-  border: 3px solid var(--color-border);
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-border);
   border-top-color: var(--color-accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -148,14 +154,13 @@
   }
 }
 
-
-/* State.module.css */
+/* State */
 .ststate {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 40px 16px;
+  gap: 10px;
+  padding: 48px 20px;
   text-align: center;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -163,66 +168,64 @@
 }
 
 .sttitle {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
 .sttext {
   color: var(--color-muted);
   margin: 0;
+  font-size: 14px;
 }
 
-
-/* Badge.module.css */
+/* Badge */
 .bdbadge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  font-size: 12px;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1.4;
-  border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  border: 1px solid transparent;
   white-space: nowrap;
 }
 
 .bdneutral {
   background: var(--badge-neutral-bg);
   color: var(--badge-neutral-fg);
-  border-color: transparent;
 }
 
 .bdaccent {
   background: var(--badge-accent-bg);
   color: var(--badge-accent-fg);
-  border-color: transparent;
 }
 
 .bdsuccess {
   background: var(--badge-success-bg);
   color: var(--badge-success-fg);
-  border-color: transparent;
 }
 
 .bddanger {
   background: var(--badge-danger-bg);
   color: var(--badge-danger-fg);
-  border-color: transparent;
 }
 
 .bdprogress {
   background: var(--badge-progress-bg);
   color: var(--badge-progress-fg);
-  border-color: transparent;
 }
 
-
-/* Modal.module.css */
+/* Modal */
 .mdoverlay {
   position: fixed;
   inset: 0;
-  background: rgba(31, 41, 55, 0.45);
+  background: rgba(23, 24, 26, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,7 +235,7 @@
 
 .mddialog {
   width: 100%;
-  max-width: 520px;
+  max-width: 560px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -244,22 +247,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--color-border);
 }
 
 .mdtitle {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .mdclose {
   border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: transparent;
   border-radius: var(--radius);
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   cursor: pointer;
   color: var(--color-text);
   font-size: 16px;
@@ -272,27 +276,28 @@
 }
 
 .mdbody {
-  padding: 16px;
+  padding: 20px;
 }
 
-
-/* Pagination.module.css */
+/* Pagination */
 .pgpagination {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   justify-content: center;
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
 .pgbutton {
-  padding: 6px 14px;
+  padding: 7px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .pgbutton:hover:not(:disabled) {
@@ -301,11 +306,12 @@
 }
 
 .pgbutton:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .pginfo {
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--color-muted);
 }

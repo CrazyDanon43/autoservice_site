@@ -19,6 +19,7 @@ export default function HomePage() {
         <div className="container">
           <div className={styles.hmheroInner}>
             <div className={styles.hmheroText}>
+              <p className={styles.hmkicker}>Автосервис · онлайн-запись</p>
               <h1>DanonService</h1>
               <p>Онлайн-запись в автосервис. Выберите услугу и свободное время — остальное сделаем мы.</p>
               <div className={styles.hmactions}>

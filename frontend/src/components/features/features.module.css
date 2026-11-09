@@ -1,15 +1,16 @@
-/* ServiceCard.module.css */
+/* ServiceCard */
 .sccard {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 20px;
   color: var(--color-text);
   text-decoration: none;
   height: 100%;
+  transition: border-color 120ms ease;
 }
 
 .sccard:hover {
@@ -21,23 +22,29 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .scname {
   margin: 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 .scprice {
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
   color: var(--color-accent);
   white-space: nowrap;
 }
 
 .sccategory {
-  font-size: 13px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--color-muted);
   margin: 0;
 }
@@ -47,22 +54,24 @@
   color: var(--color-muted);
   margin: 0;
   flex: 1;
+  line-height: 1.5;
 }
 
 .scduration {
-  font-size: 13px;
-  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
   border-top: 1px solid var(--color-border);
-  padding-top: 8px;
+  padding-top: 10px;
 }
 
-
-/* AppointmentCard.module.css */
+/* AppointmentCard */
 .accard {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -79,6 +88,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .acservice a {
@@ -91,7 +101,9 @@
 
 .acmeta {
   margin: 0;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
   color: var(--color-muted);
 }
 
@@ -100,27 +112,26 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
-
-/* CommentsPanel.module.css */
+/* CommentsPanel */
 .cppanel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .cplist {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .cpitem {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--color-surface-alt);
 }
 
@@ -128,14 +139,18 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--color-muted);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   flex-wrap: wrap;
 }
 
 .cpauthor {
-  font-weight: 500;
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--color-text);
 }
 
@@ -147,10 +162,12 @@
   margin: 0;
   font-size: 14px;
   white-space: pre-wrap;
+  line-height: 1.5;
 }
 
 .cpextra {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
   color: var(--color-accent);
@@ -162,8 +179,8 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--color-border);
 }
 
@@ -175,9 +192,12 @@
 .cpbadge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  font-size: 12px;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   border-radius: var(--radius);
 }
 
@@ -199,7 +219,7 @@
 .cpform {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .cpcheckbox {
@@ -211,7 +231,7 @@
 }
 
 .cppriceInput {
-  padding: 8px 10px;
+  padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   font: inherit;
@@ -222,28 +242,33 @@
 
 .cperror {
   color: var(--color-danger);
-  font-size: 13px;
+  font-size: 12px;
   margin: 0;
 }
 
-
-/* TelegramLink.module.css */
+/* TelegramLink */
 .tlcard {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 20px;
   margin-bottom: 24px;
 }
 
 .tlcard h2 {
-  font-size: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  margin-bottom: 12px;
 }
 
 .tltext {
   font-size: 14px;
   color: var(--color-muted);
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .tllinked {
@@ -256,30 +281,31 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  background: var(--color-bg);
+  background: var(--color-surface-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 12px;
-  margin-bottom: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
 }
 
 .tlcode {
-  font-weight: 700;
-  font-size: 15px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
   color: var(--color-text);
 }
 
 .tlhint {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--color-muted);
 }
 
 .tlactions {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .tlerror {
   color: var(--color-danger);
-  font-size: 14px;
+  font-size: 13px;
   margin: 8px 0 0;
 }
