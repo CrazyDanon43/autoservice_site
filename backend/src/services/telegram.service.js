@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { InlineKeyboard } from 'grammy';
 import { pool } from '../db/pool.js';
 import { bot } from '../bot/client.js';
 
@@ -112,6 +113,7 @@ export async function notifyStatusChanged(appointment) {
   const labels = { confirmed: 'подтверждена', in_progress: 'в работе', completed: 'выполнена', cancelled: 'отменена' };
   const label = labels[appointment.status] || appointment.status;
   await sendToUser(appointment.clientId, 'Статус записи ' + clientLine(appointment) + ': ' + label + '.');
+  await sendToMaster(appointment.masterId, 'Статус записи ' + clientLine(appointment) + ': ' + label + '.');
 }
 
 export async function notifyCancelled(appointment) {
@@ -133,4 +135,62 @@ export async function notifyAssigned(appointment) {
     );
   }
   await sendToUser(appointment.clientId, 'Вам назначен мастер по записи ' + clientLine(appointment) + '.');
+}
+
+export async function sendApprovalRequest(userId, text, commentId) {
+  if (!bot) return;
+  const chatId = await getLinkedChatId(userId);
+  if (!chatId) return;
+  const keyboard = new InlineKeyboard()
+    .text('Согласен', 'approve:' + commentId)
+    .text('Отказаться', 'decline:' + commentId);
+  try {
+    await bot.api.sendMessage(chatId, text, { reply_markup: keyboard });
+  } catch (err) {
+    console.error('Telegram send error:', err.message);
+  }
+}
+
+export async function notifyCommentAdded(appointment, comment) {
+  const extra = comment.extra_price_rub ? ' Доп. работы: ' + comment.extra_price_rub + ' ₽.' : '';
+  const body = comment.author_name + ': ' + comment.text + extra;
+  const text = 'Комментарий по записи ' + clientLine(appointment) + ':\n' + body;
+
+  if (comment.author_role === 'client') return;
+
+  if (comment.needs_approval) {
+    await sendApprovalRequest(
+      appointment.clientId,
+      'Требуется согласование по записи ' + clientLine(appointment) + '.\n' + body + '\nПодтвердите, пожалуйста, доп. работы.',
+      comment.id
+    );
+  } else {
+    await sendToUser(appointment.clientId, text);
+  }
+
+  if (comment.author_role === 'master') {
+    await sendToRole('manager', text);
+    await sendToRole('admin', text);
+  } else if (comment.author_role === 'manager' || comment.author_role === 'admin') {
+    await sendToMaster(appointment.masterId, text);
+  }
+}
+
+export async function notifyApprovalResult(appointment, comment, status) {
+  const label = status === 'approved' ? 'согласовал' : 'отклонил';
+  const extra = comment.extra_price_rub ? ' (+' + comment.extra_price_rub + ' ₽)' : '';
+  const text = 'Клиент ' + label + ' доп. работы по записи ' + clientLine(appointment) + extra + '.';
+  await sendToMaster(appointment.masterId, text);
+  await sendToRole('manager', text);
+  await sendToRole('admin', text);
+}
+
+export async function notifyPriceChanged(appointment) {
+  const price =
+    appointment.finalPriceRub !== null && appointment.finalPriceRub !== undefined
+      ? appointment.finalPriceRub
+      : appointment.priceRub;
+  const text = 'Итоговая цена по записи ' + clientLine(appointment) + ': ' + price + ' ₽.';
+  await sendToUser(appointment.clientId, text);
+  await sendToMaster(appointment.masterId, text);
 }

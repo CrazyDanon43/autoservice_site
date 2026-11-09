@@ -65,10 +65,19 @@ CREATE TABLE IF NOT EXISTS appointment_comments (
   appointment_id INTEGER NOT NULL REFERENCES appointments(id) ON DELETE CASCADE,
   author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   text TEXT NOT NULL,
+  needs_approval BOOLEAN NOT NULL DEFAULT FALSE,
+  approval_status TEXT,
+  extra_price_rub INTEGER,
+  answered_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE INDEX IF NOT EXISTS idx_comments_appointment ON appointment_comments (appointment_id, created_at);
+
+ALTER TABLE appointment_comments ADD COLUMN IF NOT EXISTS needs_approval BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE appointment_comments ADD COLUMN IF NOT EXISTS approval_status TEXT;
+ALTER TABLE appointment_comments ADD COLUMN IF NOT EXISTS extra_price_rub INTEGER;
+ALTER TABLE appointment_comments ADD COLUMN IF NOT EXISTS answered_at TIMESTAMPTZ;
 `;
 
 const ensureRoleManager = `

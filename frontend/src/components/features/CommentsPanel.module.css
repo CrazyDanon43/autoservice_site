@@ -42,10 +42,75 @@
   white-space: pre-wrap;
 }
 
+.extra {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.approvalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.approvalActions {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+
+.badgeOk {
+  background: var(--badge-success-bg);
+  color: var(--badge-success-fg);
+}
+
+.badgeNo {
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-fg);
+}
+
+.badgeWait {
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-fg);
+}
+
 .form {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.priceInput {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .error {

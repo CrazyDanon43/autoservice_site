@@ -188,7 +188,7 @@ export default function AppointmentDetailPage() {
 
         <div className={styles.comments}>
           <h2>Комментарии</h2>
-          <CommentsPanel appointmentId={appointment.id} canAdd={canComment} />
+          <CommentsPanel appointmentId={appointment.id} clientId={appointment.clientId} canAdd={canComment} />
         </div>
 
         <p className={styles.back}>

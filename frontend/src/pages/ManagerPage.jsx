@@ -159,7 +159,7 @@ export default function ManagerPage() {
         title={commentsFor ? 'Комментарии — ' + commentsFor.serviceName : ''}
         onClose={() => setCommentsFor(null)}
       >
-        {commentsFor && <CommentsPanel appointmentId={commentsFor.id} canAdd />}
+        {commentsFor && <CommentsPanel appointmentId={commentsFor.id} clientId={commentsFor.clientId} canAdd />}
       </Modal>
     </section>
   );

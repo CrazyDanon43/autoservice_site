@@ -5,6 +5,7 @@ import { createAppointment } from '../services/appointment.service.js';
 import { getFreeSlots, isWeekdayOpen } from '../services/slot.service.js';
 import { APPOINTMENT_SELECT, fetchAppointment, mapAppointment } from '../services/appointment.query.js';
 import { linkTelegram, notifyCancelled, notifyCreated } from '../services/telegram.service.js';
+import { answerApproval } from '../services/comment.service.js';
 
 const bookingState = new Map();
 
@@ -117,6 +118,26 @@ async function doCancel(ctx, id) {
   await ctx.reply('Запись отменена: ' + updated.serviceName + '.');
 }
 
+async function handleApproval(ctx, data) {
+  const idx = data.indexOf(':');
+  const action = data.slice(0, idx);
+  const commentId = Number(data.slice(idx + 1));
+  const status = action === 'approve' ? 'approved' : 'declined';
+
+  const userId = await linkedUserId(ctx.chat.id);
+  if (!userId) {
+    await ctx.reply('Сначала привяжите аккаунт: отправьте /start <код>.');
+    return;
+  }
+
+  try {
+    await answerApproval({ commentId, userId, role: 'client', status });
+    await ctx.reply(status === 'approved' ? 'Спасибо, доп. работы согласованы.' : 'Вы отказались от доп. работ.');
+  } catch (err) {
+    await ctx.reply(err.message || 'Не удалось обработать ответ.');
+  }
+}
+
 export function startBot() {
   if (!bot) {
     console.log('Telegram-бот отключён: переменная TELEGRAM_BOT_TOKEN не задана');
@@ -189,6 +210,10 @@ export function startBot() {
     const state = bookingState.get(chatId) || {};
 
     try {
+      if (data.startsWith('approve:') || data.startsWith('decline:')) {
+        await handleApproval(ctx, data);
+        return;
+      }
       if (data.startsWith('svc:')) {
         state.serviceId = Number(data.slice(4));
         bookingState.set(chatId, state);

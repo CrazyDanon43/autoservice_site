@@ -21,6 +21,8 @@ export const appointmentsApi = {
   updateStatus: (id, status, token) => request('/appointments/' + id + '/status', { method: 'PATCH', body: { status }, token }),
   assign: (id, masterId, token) => request('/appointments/' + id + '/assign', { method: 'PATCH', body: { masterId }, token }),
   comments: (id, token) => request('/appointments/' + id + '/comments', { token }),
-  addComment: (id, text, token) => request('/appointments/' + id + '/comments', { method: 'POST', body: { text }, token }),
+  addComment: (id, payload, token) => request('/appointments/' + id + '/comments', { method: 'POST', body: payload, token }),
+  answerApproval: (id, commentId, status, token) =>
+    request('/appointments/' + id + '/comments/' + commentId + '/approval', { method: 'PATCH', body: { status }, token }),
   setPrice: (id, finalPrice, token) => request('/appointments/' + id + '/price', { method: 'PATCH', body: { finalPrice }, token }),
 };

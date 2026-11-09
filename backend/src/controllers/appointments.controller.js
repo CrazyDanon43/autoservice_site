@@ -7,7 +7,14 @@ import {
   findRawAppointment,
   mapAppointment,
 } from '../services/appointment.query.js';
-import { notifyAssigned, notifyCancelled, notifyCreated, notifyStatusChanged } from '../services/telegram.service.js';
+import {
+  notifyAssigned,
+  notifyCancelled,
+  notifyCreated,
+  notifyPriceChanged,
+  notifyStatusChanged,
+} from '../services/telegram.service.js';
+import { addComment as addCommentService, answerApproval as answerApprovalService } from '../services/comment.service.js';
 
 const MASTER_STATUSES = ['pending', 'confirmed', 'in_progress', 'completed'];
 
@@ -220,7 +227,7 @@ export async function listComments(req, res, next) {
     if (role === 'master' && appt.master_id !== req.user.id) throw new HttpError(403, 'Недостаточно прав');
 
     const { rows } = await pool.query(
-      'SELECT c.id, c.appointment_id, c.text, c.created_at, u.full_name AS author_name, u.role AS author_role FROM appointment_comments c JOIN users u ON u.id = c.author_id WHERE c.appointment_id = $1 ORDER BY c.created_at ASC',
+      'SELECT c.id, c.appointment_id, c.text, c.created_at, c.needs_approval, c.approval_status, c.extra_price_rub, c.answered_at, u.full_name AS author_name, u.role AS author_role FROM appointment_comments c JOIN users u ON u.id = c.author_id WHERE c.appointment_id = $1 ORDER BY c.created_at ASC',
       [appt.id]
     );
     res.json(rows);
@@ -242,15 +249,32 @@ export async function addComment(req, res, next) {
     const text = ((req.body && req.body.text) || '').trim();
     if (!text) throw new HttpError(400, 'Комментарий не может быть пустым');
 
-    const { rows } = await pool.query(
-      'INSERT INTO appointment_comments (appointment_id, author_id, text) VALUES ($1, $2, $3) RETURNING id',
-      [appt.id, req.user.id, text]
-    );
-    const { rows: full } = await pool.query(
-      'SELECT c.id, c.appointment_id, c.text, c.created_at, u.full_name AS author_name, u.role AS author_role FROM appointment_comments c JOIN users u ON u.id = c.author_id WHERE c.id = $1',
-      [rows[0].id]
-    );
-    res.status(201).json(full[0]);
+    const appointment = await fetchAppointment(appt.id);
+    const comment = await addCommentService({
+      appointment,
+      author: { id: req.user.id, role: req.user.role, fullName: req.user.fullName },
+      text,
+      needsApproval: Boolean(req.body && req.body.needsApproval),
+      extraPrice: req.body ? req.body.extraPrice : null,
+    });
+    res.status(201).json(comment);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function answerApproval(req, res, next) {
+  try {
+    const { status } = req.body || {};
+    if (!['approved', 'declined'].includes(status)) throw new HttpError(400, 'Некорректный статус');
+    const result = await answerApprovalService({
+      appointmentId: req.params.id,
+      commentId: req.params.commentId,
+      userId: req.user.id,
+      role: req.user.role,
+      status,
+    });
+    res.json(result);
   } catch (err) {
     next(err);
   }
@@ -269,7 +293,9 @@ export async function setPrice(req, res, next) {
     }
 
     await pool.query('UPDATE appointments SET final_price_rub = $1, updated_at = now() WHERE id = $2', [value, appt.id]);
-    res.json(await fetchAppointment(appt.id));
+    const appointment = await fetchAppointment(appt.id);
+    notifyPriceChanged(appointment);
+    res.json(appointment);
   } catch (err) {
     next(err);
   }

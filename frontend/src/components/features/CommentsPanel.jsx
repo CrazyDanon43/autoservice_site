@@ -9,15 +9,21 @@ import EmptyState from '../ui/EmptyState.jsx';
 import { formatDateTime, roleLabel } from '../../utils/format.js';
 import styles from './CommentsPanel.module.css';
 
-export default function CommentsPanel({ appointmentId, canAdd }) {
-  const { token } = useAuth();
+export default function CommentsPanel({ appointmentId, clientId, canAdd }) {
+  const { user, token } = useAuth();
   const { data: comments, loading, error, refetch } = useFetch(
     () => appointmentsApi.comments(appointmentId, token),
     [appointmentId, token]
   );
   const [text, setText] = useState('');
+  const [needsApproval, setNeedsApproval] = useState(false);
+  const [extraPrice, setExtraPrice] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [answering, setAnswering] = useState(null);
+  const [answerError, setAnswerError] = useState('');
+
+  const canApprove = Boolean(user && user.role === 'client' && user.id === clientId);
 
   async function handleAdd(e) {
     e.preventDefault();
@@ -25,14 +31,44 @@ export default function CommentsPanel({ appointmentId, canAdd }) {
     setSaving(true);
     setSaveError('');
     try {
-      await appointmentsApi.addComment(appointmentId, text.trim(), token);
+      await appointmentsApi.addComment(
+        appointmentId,
+        {
+          text: text.trim(),
+          needsApproval,
+          extraPrice: needsApproval && extraPrice !== '' ? Number(extraPrice) : null,
+        },
+        token
+      );
       setText('');
+      setNeedsApproval(false);
+      setExtraPrice('');
       await refetch();
     } catch (err) {
       setSaveError(err.message || 'Не удалось добавить комментарий');
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handleAnswer(commentId, status) {
+    setAnswerError('');
+    setAnswering(commentId);
+    try {
+      await appointmentsApi.answerApproval(appointmentId, commentId, status, token);
+      await refetch();
+    } catch (err) {
+      setAnswerError(err.message || 'Не удалось обработать ответ');
+    } finally {
+      setAnswering(null);
+    }
+  }
+
+  function approvalBadge(c) {
+    if (!c.needs_approval) return null;
+    if (c.approval_status === 'approved') return <span className={[styles.badge, styles.badgeOk].join(' ')}>Согласовано</span>;
+    if (c.approval_status === 'declined') return <span className={[styles.badge, styles.badgeNo].join(' ')}>Отклонено</span>;
+    return <span className={[styles.badge, styles.badgeWait].join(' ')}>Требует согласования</span>;
   }
 
   return (
@@ -54,14 +90,46 @@ export default function CommentsPanel({ appointmentId, canAdd }) {
                 <span className={styles.time}>{formatDateTime(c.created_at)}</span>
               </div>
               <p className={styles.text}>{c.text}</p>
+              {c.extra_price_rub ? <p className={styles.extra}>Доп. работы: {c.extra_price_rub} ₽</p> : null}
+              {c.needs_approval && (
+                <div className={styles.approvalRow}>
+                  {approvalBadge(c)}
+                  {canApprove && !c.approval_status && (
+                    <div className={styles.approvalActions}>
+                      <Button size="sm" loading={answering === c.id} onClick={() => handleAnswer(c.id, 'approved')}>
+                        Согласен
+                      </Button>
+                      <Button size="sm" variant="danger" loading={answering === c.id} onClick={() => handleAnswer(c.id, 'declined')}>
+                        Отказаться
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              )}
             </li>
           ))}
         </ul>
       )}
 
+      {answerError && <p className={styles.error}>{answerError}</p>}
+
       {canAdd && (
         <form onSubmit={handleAdd} className={styles.form}>
           <Textarea rows={2} placeholder="Добавить комментарий…" value={text} onChange={(e) => setText(e.target.value)} />
+          <label className={styles.checkbox}>
+            <input type="checkbox" checked={needsApproval} onChange={(e) => setNeedsApproval(e.target.checked)} />
+            <span>Требует согласования клиента (доп. работы)</span>
+          </label>
+          {needsApproval && (
+            <input
+              type="number"
+              min="0"
+              className={styles.priceInput}
+              placeholder="Доп. цена, ₽ (необязательно)"
+              value={extraPrice}
+              onChange={(e) => setExtraPrice(e.target.value)}
+            />
+          )}
           {saveError && <p className={styles.error}>{saveError}</p>}
           <Button type="submit" size="sm" loading={saving}>
             Отправить

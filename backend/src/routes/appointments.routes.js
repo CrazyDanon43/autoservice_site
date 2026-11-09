@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate, authorize } from '../middleware/auth.js';
 import {
   addComment,
+  answerApproval,
   assignMaster,
   cancel,
   create,
@@ -25,6 +26,7 @@ router.get('/', authorize('admin', 'manager'), listAll);
 router.get('/:id', getById);
 router.get('/:id/comments', listComments);
 router.post('/:id/comments', addComment);
+router.patch('/:id/comments/:commentId/approval', answerApproval);
 router.patch('/:id/price', authorize('admin', 'manager'), setPrice);
 router.post('/:id/cancel', cancel);
 router.patch('/:id/status', updateStatus);
