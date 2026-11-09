@@ -21,33 +21,32 @@ export default function Header() {
           <span>DanonService</span>
         </Link>
         <nav className={styles.hdnav}>
-          <NavLink to="/" end className={navClass}>
-            Главная
-          </NavLink>
-          <NavLink to="/services" className={navClass}>
-            Услуги
-          </NavLink>
-          {isAuthenticated && role === 'client' && (
+          {(role === null || role === 'client') && (
+            <NavLink to="/services" className={navClass}>
+              Услуги
+            </NavLink>
+          )}
+          {role === 'client' && (
             <NavLink to="/booking" className={navClass}>
               Запись
             </NavLink>
           )}
-          {isAuthenticated && role === 'client' && (
+          {role === 'client' && (
             <NavLink to="/profile" className={navClass}>
               Кабинет
             </NavLink>
           )}
-          {isAuthenticated && (role === 'master' || role === 'admin') && (
+          {role === 'master' && (
             <NavLink to="/master" className={navClass}>
               Рабочий кабинет
             </NavLink>
           )}
-          {isAuthenticated && (role === 'manager' || role === 'admin') && (
+          {role === 'manager' && (
             <NavLink to="/manager" className={navClass}>
               Менеджер
             </NavLink>
           )}
-          {isAuthenticated && role === 'admin' && (
+          {role === 'admin' && (
             <NavLink to="/admin" className={navClass}>
               Админка
             </NavLink>
