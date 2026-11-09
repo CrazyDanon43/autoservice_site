@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { appointmentsApi } from '../api/appointments.js';
-import { usersApi } from '../api/users.js';
+import { appointmentsApi } from '../api/api.js';
+import { usersApi } from '../api/api.js';
 import Badge from '../components/ui/Badge.jsx';
 import Button from '../components/ui/Button.jsx';
 import Select from '../components/ui/Select.jsx';
@@ -12,7 +12,7 @@ import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import Pagination from '../components/ui/Pagination.jsx';
 import { formatDate, formatTimeString } from '../utils/format.js';
-import styles from './AdminPage.module.css';
+import styles from './pages.module.css';
 
 export default function AdminPage() {
   const { token } = useAuth();
@@ -59,7 +59,7 @@ export default function AdminPage() {
   return (
     <section className="container">
       <h1>Панель администратора</h1>
-      <div className={styles.toolbar}>
+      <div className={styles.adtoolbar}>
         <Select
           label="Статус"
           value={status}
@@ -67,7 +67,7 @@ export default function AdminPage() {
             setStatus(e.target.value);
             setPage(1);
           }}
-          className={styles.statusSelect}
+          className={styles.adstatusSelect}
         >
           <option value="">Все статусы</option>
           <option value="pending">Ожидает подтверждения</option>
@@ -78,7 +78,7 @@ export default function AdminPage() {
         </Select>
       </div>
 
-      {actionError && <p className={styles.error}>{actionError}</p>}
+      {actionError && <p className={styles.aderror}>{actionError}</p>}
 
       {loading ? (
         <Spinner />
@@ -87,8 +87,8 @@ export default function AdminPage() {
       ) : items.length === 0 ? (
         <EmptyState title="Записей нет" text="Измените фильтр или дождитесь новых записей." />
       ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
+        <div className={styles.adtableWrap}>
+          <table className={styles.adtable}>
             <thead>
               <tr>
                 <th>Дата</th>
@@ -111,13 +111,13 @@ export default function AdminPage() {
                   <td>
                     <Badge status={a.status} />
                   </td>
-                  <td className={styles.cellActions}>
-                    <Link to={'/appointments/' + a.id} className={styles.open}>
+                  <td className={styles.adcellActions}>
+                    <Link to={'/appointments/' + a.id} className={styles.adopen}>
                       Открыть
                     </Link>
                     {assignId === a.id ? (
-                      <div className={styles.assignBox}>
-                        <select value={masterId} onChange={(e) => setMasterId(e.target.value)} className={styles.inlineSelect}>
+                      <div className={styles.adassignBox}>
+                        <select value={masterId} onChange={(e) => setMasterId(e.target.value)} className={styles.adinlineSelect}>
                           <option value="">Не назначен</option>
                           {masters.map((m) => (
                             <option key={m.id} value={m.id}>

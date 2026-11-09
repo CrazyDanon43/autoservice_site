@@ -1,0 +1,311 @@
+/* Button.module.css */
+.btbutton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.btbutton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btprimary {
+  background: var(--color-accent);
+}
+
+.btprimary:hover:not(:disabled) {
+  background: var(--color-accent-dark);
+}
+
+.btsecondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btsecondary:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btdanger {
+  background: var(--color-danger);
+}
+
+.btdanger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.btghost {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.btghost:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.btsm {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btmd {
+  padding: 10px 16px;
+  font-size: 15px;
+}
+
+.btlg {
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+.btloading {
+  pointer-events: none;
+}
+
+
+/* Field.module.css */
+.fdfield {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.fdlabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.fdcontrol {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.fdcontrol:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.fdcontrol.invalid {
+  border-color: var(--color-danger);
+}
+
+.fderror {
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+
+/* Card.module.css */
+.cdcard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+
+/* Spinner.module.css */
+.spwrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.spspinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* State.module.css */
+.ststate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.sttitle {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sttext {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+
+/* Badge.module.css */
+.bdbadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.bdneutral {
+  background: var(--badge-neutral-bg);
+  color: var(--badge-neutral-fg);
+  border-color: transparent;
+}
+
+.bdaccent {
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-fg);
+  border-color: transparent;
+}
+
+.bdsuccess {
+  background: var(--badge-success-bg);
+  color: var(--badge-success-fg);
+  border-color: transparent;
+}
+
+.bddanger {
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-fg);
+  border-color: transparent;
+}
+
+.bdprogress {
+  background: var(--badge-progress-bg);
+  color: var(--badge-progress-fg);
+  border-color: transparent;
+}
+
+
+/* Modal.module.css */
+.mdoverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 55, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.mddialog {
+  width: 100%;
+  max-width: 520px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.mdheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mdtitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mdclose {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.mdclose:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.mdbody {
+  padding: 16px;
+}
+
+
+/* Pagination.module.css */
+.pgpagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.pgbutton {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pgbutton:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pgbutton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pginfo {
+  font-size: 14px;
+  color: var(--color-muted);
+}

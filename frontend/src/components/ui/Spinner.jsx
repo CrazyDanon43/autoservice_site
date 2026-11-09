@@ -1,9 +1,9 @@
-import styles from './Spinner.module.css';
+import styles from './ui.module.css';
 
 export default function Spinner() {
   return (
-    <div className={styles.wrapper}>
-      <span className={styles.spinner} role="status" aria-label="Загрузка" />
+    <div className={styles.spwrapper}>
+      <span className={styles.spspinner} role="status" aria-label="Загрузка" />
     </div>
   );
 }

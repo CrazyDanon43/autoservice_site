@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
-import styles from './Auth.module.css';
+import styles from './pages.module.css';
 
 export default function LoginPage() {
   const { login, loading } = useAuth();
@@ -39,9 +39,9 @@ export default function LoginPage() {
 
   return (
     <section className="container">
-      <div className={styles.card}>
+      <div className={styles.aucard}>
         <h1>Вход</h1>
-        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <form onSubmit={handleSubmit} className={styles.auform} noValidate>
           <Input
             label="Email"
             type="email"
@@ -56,12 +56,12 @@ export default function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
           />
-          {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={styles.auerror}>{error}</p>}
           <Button type="submit" loading={loading}>
             Войти
           </Button>
         </form>
-        <p className={styles.hint}>
+        <p className={styles.auhint}>
           Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
         </p>
       </div>

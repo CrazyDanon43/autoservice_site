@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
-import styles from './Auth.module.css';
+import styles from './pages.module.css';
 
 export default function RegisterPage() {
   const { register, loading } = useAuth();
@@ -40,9 +40,9 @@ export default function RegisterPage() {
 
   return (
     <section className="container">
-      <div className={styles.card}>
+      <div className={styles.aucard}>
         <h1>Регистрация</h1>
-        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <form onSubmit={handleSubmit} className={styles.auform} noValidate>
           <Input
             label="ФИО"
             value={form.fullName}
@@ -77,12 +77,12 @@ export default function RegisterPage() {
             onChange={(e) => update('confirm', e.target.value)}
             autoComplete="new-password"
           />
-          {error && <p className={styles.error}>{error}</p>}
+          {error && <p className={styles.auerror}>{error}</p>}
           <Button type="submit" loading={loading}>
             Зарегистрироваться
           </Button>
         </form>
-        <p className={styles.hint}>
+        <p className={styles.auhint}>
           Уже есть аккаунт? <Link to="/login">Войти</Link>
         </p>
       </div>

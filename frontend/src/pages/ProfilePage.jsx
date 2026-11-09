@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { appointmentsApi } from '../api/appointments.js';
+import { appointmentsApi } from '../api/api.js';
 import AppointmentCard from '../components/features/AppointmentCard.jsx';
 import TelegramLink from '../components/features/TelegramLink.jsx';
 import Button from '../components/ui/Button.jsx';
 import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
-import styles from './ProfilePage.module.css';
+import styles from './pages.module.css';
 
 function canCancel(status) {
   return status === 'pending' || status === 'confirmed';
@@ -36,16 +36,16 @@ export default function ProfilePage() {
   return (
     <section className="container">
       <h1>Личный кабинет</h1>
-      <div className={styles.profileCard}>
-        <p className={styles.name}>{user.fullName}</p>
-        <p className={styles.email}>{user.email}</p>
-        {user.phone && <p className={styles.email}>{user.phone}</p>}
+      <div className={styles.pfprofileCard}>
+        <p className={styles.pfname}>{user.fullName}</p>
+        <p className={styles.pfemail}>{user.email}</p>
+        {user.phone && <p className={styles.pfemail}>{user.phone}</p>}
       </div>
 
       <TelegramLink />
 
       <h2>Мои записи</h2>
-      {cancelError && <p className={styles.error}>{cancelError}</p>}
+      {cancelError && <p className={styles.pferror}>{cancelError}</p>}
       {loading ? (
         <Spinner />
       ) : error ? (
@@ -53,7 +53,7 @@ export default function ProfilePage() {
       ) : !appointments || appointments.length === 0 ? (
         <EmptyState title="У вас пока нет записей" text="Выберите услугу и запишитесь на удобное время." />
       ) : (
-        <div className={styles.list}>
+        <div className={styles.pflist}>
           {appointments.map((a) => (
             <AppointmentCard
               key={a.id}
@@ -61,7 +61,7 @@ export default function ProfilePage() {
               showMaster
               actions={
                 canCancel(a.status) ? (
-                  <div className={styles.actions}>
+                  <div className={styles.pfactions}>
                     <Button size="sm" variant="danger" loading={cancelling === a.id} onClick={() => handleCancel(a.id)}>
                       Отменить
                     </Button>

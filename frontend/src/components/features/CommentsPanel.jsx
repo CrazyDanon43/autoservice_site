@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import useFetch from '../../hooks/useFetch.js';
-import { appointmentsApi } from '../../api/appointments.js';
+import { appointmentsApi } from '../../api/api.js';
 import Button from '../ui/Button.jsx';
 import Textarea from '../ui/Textarea.jsx';
 import Spinner from '../ui/Spinner.jsx';
 import EmptyState from '../ui/EmptyState.jsx';
 import { formatDateTime, roleLabel } from '../../utils/format.js';
-import styles from './CommentsPanel.module.css';
+import styles from './features.module.css';
 
 export default function CommentsPanel({ appointmentId, clientId, canAdd }) {
   const { user, token } = useAuth();
@@ -66,36 +66,36 @@ export default function CommentsPanel({ appointmentId, clientId, canAdd }) {
 
   function approvalBadge(c) {
     if (!c.needs_approval) return null;
-    if (c.approval_status === 'approved') return <span className={[styles.badge, styles.badgeOk].join(' ')}>Согласовано</span>;
-    if (c.approval_status === 'declined') return <span className={[styles.badge, styles.badgeNo].join(' ')}>Отклонено</span>;
-    return <span className={[styles.badge, styles.badgeWait].join(' ')}>Требует согласования</span>;
+    if (c.approval_status === 'approved') return <span className={[styles.cpbadge, styles.cpbadgeOk].join(' ')}>Согласовано</span>;
+    if (c.approval_status === 'declined') return <span className={[styles.cpbadge, styles.cpbadgeNo].join(' ')}>Отклонено</span>;
+    return <span className={[styles.cpbadge, styles.cpbadgeWait].join(' ')}>Требует согласования</span>;
   }
 
   return (
-    <div className={styles.panel}>
+    <div className={styles.cppanel}>
       {loading ? (
         <Spinner />
       ) : error ? (
-        <p className={styles.error}>{error}</p>
+        <p className={styles.cperror}>{error}</p>
       ) : !comments || comments.length === 0 ? (
         <EmptyState title="Комментариев пока нет" />
       ) : (
-        <ul className={styles.list}>
+        <ul className={styles.cplist}>
           {comments.map((c) => (
-            <li key={c.id} className={styles.item}>
-              <div className={styles.meta}>
-                <span className={styles.author}>
+            <li key={c.id} className={styles.cpitem}>
+              <div className={styles.cpmeta}>
+                <span className={styles.cpauthor}>
                   {c.author_name} · {roleLabel(c.author_role)}
                 </span>
-                <span className={styles.time}>{formatDateTime(c.created_at)}</span>
+                <span className={styles.cptime}>{formatDateTime(c.created_at)}</span>
               </div>
-              <p className={styles.text}>{c.text}</p>
-              {c.extra_price_rub ? <p className={styles.extra}>Доп. работы: {c.extra_price_rub} ₽</p> : null}
+              <p className={styles.cptext}>{c.text}</p>
+              {c.extra_price_rub ? <p className={styles.cpextra}>Доп. работы: {c.extra_price_rub} ₽</p> : null}
               {c.needs_approval && (
-                <div className={styles.approvalRow}>
+                <div className={styles.cpapprovalRow}>
                   {approvalBadge(c)}
                   {canApprove && !c.approval_status && (
-                    <div className={styles.approvalActions}>
+                    <div className={styles.cpapprovalActions}>
                       <Button size="sm" loading={answering === c.id} onClick={() => handleAnswer(c.id, 'approved')}>
                         Согласен
                       </Button>
@@ -111,12 +111,12 @@ export default function CommentsPanel({ appointmentId, clientId, canAdd }) {
         </ul>
       )}
 
-      {answerError && <p className={styles.error}>{answerError}</p>}
+      {answerError && <p className={styles.cperror}>{answerError}</p>}
 
       {canAdd && (
-        <form onSubmit={handleAdd} className={styles.form}>
+        <form onSubmit={handleAdd} className={styles.cpform}>
           <Textarea rows={2} placeholder="Добавить комментарий…" value={text} onChange={(e) => setText(e.target.value)} />
-          <label className={styles.checkbox}>
+          <label className={styles.cpcheckbox}>
             <input type="checkbox" checked={needsApproval} onChange={(e) => setNeedsApproval(e.target.checked)} />
             <span>Требует согласования клиента (доп. работы)</span>
           </label>
@@ -124,13 +124,13 @@ export default function CommentsPanel({ appointmentId, clientId, canAdd }) {
             <input
               type="number"
               min="0"
-              className={styles.priceInput}
+              className={styles.cppriceInput}
               placeholder="Доп. цена, ₽ (необязательно)"
               value={extraPrice}
               onChange={(e) => setExtraPrice(e.target.value)}
             />
           )}
-          {saveError && <p className={styles.error}>{saveError}</p>}
+          {saveError && <p className={styles.cperror}>{saveError}</p>}
           <Button type="submit" size="sm" loading={saving}>
             Отправить
           </Button>

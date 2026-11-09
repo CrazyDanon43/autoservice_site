@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { telegramApi } from '../../api/telegram.js';
+import { telegramApi } from '../../api/api.js';
 import Button from '../ui/Button.jsx';
-import styles from './TelegramLink.module.css';
+import styles from './features.module.css';
 
 export default function TelegramLink() {
   const { token } = useAuth();
@@ -44,35 +44,35 @@ export default function TelegramLink() {
   }
 
   return (
-    <div className={styles.card}>
+    <div className={styles.tlcard}>
       <h2>Telegram</h2>
       {checking ? (
-        <p className={styles.text}>Проверка…</p>
+        <p className={styles.tltext}>Проверка…</p>
       ) : linked ? (
-        <p className={styles.linked}>Аккаунт привязан к Telegram. Уведомления будут приходить в чат.</p>
+        <p className={styles.tllinked}>Аккаунт привязан к Telegram. Уведомления будут приходить в чат.</p>
       ) : (
         <>
-          <p className={styles.text}>
+          <p className={styles.tltext}>
             Чтобы получать уведомления и управлять записями, привяжите Telegram. Отправьте боту команду с кодом.
           </p>
           {code ? (
-            <div className={styles.codeBox}>
-              <span className={styles.code}>/start {code}</span>
-              <span className={styles.hint}>Код действует 15 минут. Отправьте его боту в Telegram.</span>
+            <div className={styles.tlcodeBox}>
+              <span className={styles.tlcode}>/start {code}</span>
+              <span className={styles.tlhint}>Код действует 15 минут. Отправьте его боту в Telegram.</span>
             </div>
           ) : (
             <Button onClick={handleGenerate} loading={generating}>
               Получить код
             </Button>
           )}
-          <div className={styles.actions}>
+          <div className={styles.tlactions}>
             <Button variant="secondary" size="sm" onClick={checkStatus}>
               Проверить привязку
             </Button>
           </div>
         </>
       )}
-      {error && <p className={styles.error}>{error}</p>}
+      {error && <p className={styles.tlerror}>{error}</p>}
     </div>
   );
 }

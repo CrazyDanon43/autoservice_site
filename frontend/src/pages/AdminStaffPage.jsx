@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { usersApi } from '../api/users.js';
+import { usersApi } from '../api/api.js';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
 import Select from '../components/ui/Select.jsx';
@@ -10,7 +10,7 @@ import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { roleLabel } from '../utils/format.js';
-import styles from './AdminStaffPage.module.css';
+import styles from './pages.module.css';
 
 const EMPTY_FORM = { fullName: '', email: '', phone: '', role: 'master', password: '' };
 
@@ -75,11 +75,11 @@ export default function AdminStaffPage() {
 
   return (
     <section className="container">
-      <div className={styles.head}>
+      <div className={styles.ashead}>
         <h1>Сотрудники</h1>
         <Button onClick={openCreate}>Добавить сотрудника</Button>
       </div>
-      {actionError && <p className={styles.error}>{actionError}</p>}
+      {actionError && <p className={styles.aserror}>{actionError}</p>}
 
       {loading ? (
         <Spinner />
@@ -88,8 +88,8 @@ export default function AdminStaffPage() {
       ) : !staff || staff.length === 0 ? (
         <EmptyState title="Сотрудников нет" />
       ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
+        <div className={styles.astableWrap}>
+          <table className={styles.astable}>
             <thead>
               <tr>
                 <th>ФИО</th>
@@ -108,7 +108,7 @@ export default function AdminStaffPage() {
                   <td>{u.phone || '—'}</td>
                   <td>{roleLabel(u.role)}</td>
                   <td>{u.isActive ? 'Активен' : 'Заблокирован'}</td>
-                  <td className={styles.cellActions}>
+                  <td className={styles.ascellActions}>
                     <Button size="sm" variant="secondary" onClick={() => openEdit(u)}>
                       Изменить
                     </Button>
@@ -124,7 +124,7 @@ export default function AdminStaffPage() {
       )}
 
       <Modal open={modalOpen} title={editing ? 'Изменить сотрудника' : 'Новый сотрудник'} onClose={() => setModalOpen(false)}>
-        <form onSubmit={handleSave} className={styles.form} noValidate>
+        <form onSubmit={handleSave} className={styles.asform} noValidate>
           <Input label="ФИО" value={form.fullName} onChange={(e) => update('fullName', e.target.value)} />
           <Input label="Email" type="email" value={form.email} onChange={(e) => update('email', e.target.value)} />
           <Input label="Телефон" value={form.phone} onChange={(e) => update('phone', e.target.value)} />
@@ -138,7 +138,7 @@ export default function AdminStaffPage() {
             value={form.password}
             onChange={(e) => update('password', e.target.value)}
           />
-          {formError && <p className={styles.error}>{formError}</p>}
+          {formError && <p className={styles.aserror}>{formError}</p>}
           <Button type="submit" loading={saving}>
             Сохранить
           </Button>

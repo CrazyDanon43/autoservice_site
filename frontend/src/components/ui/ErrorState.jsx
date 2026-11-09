@@ -1,11 +1,11 @@
 import Button from './Button.jsx';
-import styles from './State.module.css';
+import styles from './ui.module.css';
 
 export default function ErrorState({ message = 'Не удалось загрузить данные', onRetry }) {
   return (
-    <div className={styles.state}>
-      <p className={styles.title}>Произошла ошибка</p>
-      <p className={styles.text}>{message}</p>
+    <div className={styles.ststate}>
+      <p className={styles.sttitle}>Произошла ошибка</p>
+      <p className={styles.sttext}>{message}</p>
       {onRetry && (
         <Button variant="secondary" onClick={onRetry}>
           Повторить

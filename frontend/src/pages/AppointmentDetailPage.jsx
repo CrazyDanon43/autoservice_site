@@ -2,15 +2,15 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { appointmentsApi } from '../api/appointments.js';
-import { usersApi } from '../api/users.js';
+import { appointmentsApi } from '../api/api.js';
+import { usersApi } from '../api/api.js';
 import Badge from '../components/ui/Badge.jsx';
 import Button from '../components/ui/Button.jsx';
 import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import CommentsPanel from '../components/features/CommentsPanel.jsx';
 import { formatDate, formatPrice, formatTimeString } from '../utils/format.js';
-import styles from './AppointmentDetailPage.module.css';
+import styles from './pages.module.css';
 
 const MASTER_STEPS = {
   pending: [{ label: 'Подтвердить', status: 'confirmed' }],
@@ -73,13 +73,13 @@ export default function AppointmentDetailPage() {
 
   return (
     <section className="container">
-      <div className={styles.card}>
-        <div className={styles.top}>
+      <div className={styles.apcard}>
+        <div className={styles.aptop}>
           <h1>{appointment.serviceName}</h1>
           <Badge status={appointment.status} />
         </div>
 
-        <dl className={styles.list}>
+        <dl className={styles.aplist}>
           <div>
             <dt>Дата</dt>
             <dd>{formatDate(appointment.slotDate)}</dd>
@@ -94,7 +94,7 @@ export default function AppointmentDetailPage() {
             <dt>Стоимость</dt>
             <dd>
               {formatPrice(effective)}
-              {edited && <span className={styles.priceHint}>итоговая</span>}
+              {edited && <span className={styles.appriceHint}>итоговая</span>}
             </dd>
           </div>
           <div>
@@ -119,18 +119,18 @@ export default function AppointmentDetailPage() {
           )}
         </dl>
 
-        {actionError && <p className={styles.error}>{actionError}</p>}
+        {actionError && <p className={styles.aperror}>{actionError}</p>}
 
         {canPrice && (
-          <div className={styles.priceBlock}>
-            <span className={styles.priceLabel}>Итоговая цена</span>
+          <div className={styles.appriceBlock}>
+            <span className={styles.appriceLabel}>Итоговая цена</span>
             <input
               type="number"
               min="0"
               value={priceValue}
               onChange={(e) => setPriceValue(e.target.value)}
               placeholder={String(effective)}
-              className={styles.select}
+              className={styles.apselect}
             />
             <Button
               size="sm"
@@ -141,11 +141,11 @@ export default function AppointmentDetailPage() {
             >
               Сохранить цену
             </Button>
-            <span className={styles.priceNote}>Пусто — вернуть базовую цену услуги.</span>
+            <span className={styles.appriceNote}>Пусто — вернуть базовую цену услуги.</span>
           </div>
         )}
 
-        <div className={styles.actions}>
+        <div className={styles.apactions}>
           {role === 'master' &&
             user &&
             appointment.masterId === user.id &&
@@ -160,11 +160,11 @@ export default function AppointmentDetailPage() {
             ))}
 
           {role === 'admin' && (
-            <div className={styles.assign}>
+            <div className={styles.apassign}>
               <select
                 value={masterId || appointment.masterId || ''}
                 onChange={(e) => setMasterId(e.target.value)}
-                className={styles.select}
+                className={styles.apselect}
               >
                 <option value="">Не назначен</option>
                 {masters.map((m) => (
@@ -186,12 +186,12 @@ export default function AppointmentDetailPage() {
           )}
         </div>
 
-        <div className={styles.comments}>
+        <div className={styles.apcomments}>
           <h2>Комментарии</h2>
           <CommentsPanel appointmentId={appointment.id} clientId={appointment.clientId} canAdd={canComment} />
         </div>
 
-        <p className={styles.back}>
+        <p className={styles.apback}>
           <Link to={backLink}>Назад</Link>
         </p>
       </div>

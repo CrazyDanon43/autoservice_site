@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { servicesApi } from '../api/services.js';
-import { slotsApi } from '../api/slots.js';
-import { appointmentsApi } from '../api/appointments.js';
+import { servicesApi } from '../api/api.js';
+import { slotsApi } from '../api/api.js';
+import { appointmentsApi } from '../api/api.js';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
 import Select from '../components/ui/Select.jsx';
@@ -13,7 +13,7 @@ import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { addDays, formatPrice, todayISO, weekdayLabel } from '../utils/format.js';
-import styles from './BookingPage.module.css';
+import styles from './pages.module.css';
 
 const DAYS_AHEAD = 7;
 
@@ -102,7 +102,7 @@ export default function BookingPage() {
   return (
     <section className="container">
       <h1>Запись на обслуживание</h1>
-      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+      <form onSubmit={handleSubmit} className={styles.bkform} noValidate>
         <Select label="Услуга" value={serviceId} onChange={(e) => pickService(e.target.value)}>
           <option value="">Выберите услугу</option>
           {(services || []).map((s) => (
@@ -113,14 +113,14 @@ export default function BookingPage() {
         </Select>
 
         {serviceId && (
-          <fieldset className={styles.group}>
-            <legend className={styles.legend}>Дата</legend>
-            <div className={styles.chips}>
+          <fieldset className={styles.bkgroup}>
+            <legend className={styles.bklegend}>Дата</legend>
+            <div className={styles.bkchips}>
               {dates.map((d) => (
                 <button
                   key={d}
                   type="button"
-                  className={[styles.chip, date === d ? styles.chipActive : ''].filter(Boolean).join(' ')}
+                  className={[styles.bkchip, date === d ? styles.bkchipActive : ''].filter(Boolean).join(' ')}
                   onClick={() => pickDate(d)}
                 >
                   {weekdayLabel(d)}
@@ -136,14 +136,14 @@ export default function BookingPage() {
           freeSlots.length === 0 ? (
             <EmptyState title="Нет свободного времени" text="Попробуйте выбрать другую дату." />
           ) : (
-            <fieldset className={styles.group}>
-              <legend className={styles.legend}>Время</legend>
-              <div className={styles.chips}>
+            <fieldset className={styles.bkgroup}>
+              <legend className={styles.bklegend}>Время</legend>
+              <div className={styles.bkchips}>
                 {freeSlots.map((s) => (
                   <button
                     key={s.start}
                     type="button"
-                    className={[styles.chip, slot === s.start ? styles.chipActive : ''].filter(Boolean).join(' ')}
+                    className={[styles.bkchip, slot === s.start ? styles.bkchipActive : ''].filter(Boolean).join(' ')}
                     onClick={() => setSlot(s.start)}
                   >
                     {s.start}
@@ -166,7 +166,7 @@ export default function BookingPage() {
           </>
         )}
 
-        {submitError && <p className={styles.error}>{submitError}</p>}
+        {submitError && <p className={styles.bkerror}>{submitError}</p>}
         <Button type="submit" loading={submitting} disabled={!serviceId || !date || !slot}>
           Подтвердить запись
         </Button>

@@ -27,9 +27,16 @@
     ├── docker-compose.yml
     └── README.md
 
-## Почему «много файлов»
+## Структура стилей
 
-Каждый компонент лежит отдельно: Component.jsx + Component.module.css. Это стандарт для CSS Modules.
+CSS-модули объединены по папкам:
+- components/ui/ui.module.css
+- components/features/features.module.css
+- components/layout/layout.module.css
+- pages/pages.module.css
+- src/index.css (глобальные переменные и ресет)
+
+Каждый компонент — отдельный .jsx, а его классы лежат в общем модуле папки.
 Тяжёлые папки (node_modules, dist, .npmcache, coverage) скрыты в VS Code через .vscode/settings.json,
 поэтому в проводнике виден только исходный код.
 

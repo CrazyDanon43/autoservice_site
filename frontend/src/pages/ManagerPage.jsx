@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { appointmentsApi } from '../api/appointments.js';
+import { appointmentsApi } from '../api/api.js';
 import Badge from '../components/ui/Badge.jsx';
 import Button from '../components/ui/Button.jsx';
 import Modal from '../components/ui/Modal.jsx';
@@ -12,7 +12,7 @@ import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import CommentsPanel from '../components/features/CommentsPanel.jsx';
 import { formatDate, formatPrice, formatTimeString } from '../utils/format.js';
-import styles from './ManagerPage.module.css';
+import styles from './pages.module.css';
 
 export default function ManagerPage() {
   const { token } = useAuth();
@@ -56,7 +56,7 @@ export default function ManagerPage() {
   return (
     <section className="container">
       <h1>Кабинет менеджера</h1>
-      <div className={styles.toolbar}>
+      <div className={styles.mgtoolbar}>
         <Select
           label="Статус"
           value={status}
@@ -64,7 +64,7 @@ export default function ManagerPage() {
             setStatus(e.target.value);
             setPage(1);
           }}
-          className={styles.statusSelect}
+          className={styles.mgstatusSelect}
         >
           <option value="">Все статусы</option>
           <option value="pending">Ожидает</option>
@@ -74,7 +74,7 @@ export default function ManagerPage() {
           <option value="cancelled">Отменена</option>
         </Select>
       </div>
-      {actionError && <p className={styles.error}>{actionError}</p>}
+      {actionError && <p className={styles.mgerror}>{actionError}</p>}
 
       {loading ? (
         <Spinner />
@@ -83,8 +83,8 @@ export default function ManagerPage() {
       ) : items.length === 0 ? (
         <EmptyState title="Записей нет" />
       ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
+        <div className={styles.mgtableWrap}>
+          <table className={styles.mgtable}>
             <thead>
               <tr>
                 <th>Дата</th>
@@ -112,15 +112,15 @@ export default function ManagerPage() {
                     <td>
                       <Badge status={a.status} />
                     </td>
-                    <td className={styles.priceCell}>
+                    <td className={styles.mgpriceCell}>
                       {priceFor && priceFor.id === a.id ? (
-                        <div className={styles.priceEdit}>
+                        <div className={styles.mgpriceEdit}>
                           <input
                             type="number"
                             min="0"
                             value={priceValue}
                             onChange={(e) => setPriceValue(e.target.value)}
-                            className={styles.priceInput}
+                            className={styles.mgpriceInput}
                           />
                           <Button size="sm" loading={busy} onClick={savePrice}>
                             Сохранить
@@ -130,17 +130,17 @@ export default function ManagerPage() {
                           </Button>
                         </div>
                       ) : (
-                        <div className={styles.priceView}>
-                          <span className={styles.price}>{formatPrice(final)}</span>
-                          {edited && <span className={styles.priceHint}>изм.</span>}
-                          <button type="button" className={styles.linkBtn} onClick={() => startPrice(a)}>
+                        <div className={styles.mgpriceView}>
+                          <span className={styles.mgprice}>{formatPrice(final)}</span>
+                          {edited && <span className={styles.mgpriceHint}>изм.</span>}
+                          <button type="button" className={styles.mglinkBtn} onClick={() => startPrice(a)}>
                             Изменить
                           </button>
                         </div>
                       )}
                     </td>
                     <td>
-                      <button type="button" className={styles.linkBtn} onClick={() => setCommentsFor(a)}>
+                      <button type="button" className={styles.mglinkBtn} onClick={() => setCommentsFor(a)}>
                         Открыть
                       </button>
                     </td>

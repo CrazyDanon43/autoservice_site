@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { servicesApi } from '../api/services.js';
+import { servicesApi } from '../api/api.js';
 import Button from '../components/ui/Button.jsx';
 import Input from '../components/ui/Input.jsx';
 import Textarea from '../components/ui/Textarea.jsx';
@@ -10,7 +10,7 @@ import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { formatPrice } from '../utils/format.js';
-import styles from './AdminServicesPage.module.css';
+import styles from './pages.module.css';
 
 const EMPTY_FORM = { name: '', category: '', description: '', price_rub: '', duration_minutes: '60' };
 
@@ -90,11 +90,11 @@ export default function AdminServicesPage() {
 
   return (
     <section className="container">
-      <div className={styles.head}>
+      <div className={styles.avhead}>
         <h1>Услуги</h1>
         <Button onClick={openCreate}>Добавить услугу</Button>
       </div>
-      {actionError && <p className={styles.error}>{actionError}</p>}
+      {actionError && <p className={styles.averror}>{actionError}</p>}
 
       {loading ? (
         <Spinner />
@@ -103,8 +103,8 @@ export default function AdminServicesPage() {
       ) : !services || services.length === 0 ? (
         <EmptyState title="Услуг нет" />
       ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
+        <div className={styles.avtableWrap}>
+          <table className={styles.avtable}>
             <thead>
               <tr>
                 <th>Название</th>
@@ -123,7 +123,7 @@ export default function AdminServicesPage() {
                   <td>{formatPrice(s.price_rub)}</td>
                   <td>{s.duration_minutes} мин</td>
                   <td>{s.is_active ? 'Активна' : 'Скрыта'}</td>
-                  <td className={styles.cellActions}>
+                  <td className={styles.avcellActions}>
                     <Button size="sm" variant="secondary" onClick={() => openEdit(s)}>
                       Изменить
                     </Button>
@@ -139,13 +139,13 @@ export default function AdminServicesPage() {
       )}
 
       <Modal open={modalOpen} title={editing ? 'Изменить услугу' : 'Новая услуга'} onClose={() => setModalOpen(false)}>
-        <form onSubmit={handleSave} className={styles.form} noValidate>
+        <form onSubmit={handleSave} className={styles.avform} noValidate>
           <Input label="Название" value={form.name} onChange={(e) => update('name', e.target.value)} />
           <Input label="Категория" value={form.category} onChange={(e) => update('category', e.target.value)} />
           <Textarea label="Описание" value={form.description} onChange={(e) => update('description', e.target.value)} rows={3} />
           <Input label="Цена, ₽" type="number" min="0" value={form.price_rub} onChange={(e) => update('price_rub', e.target.value)} />
           <Input label="Длительность, мин" type="number" min="30" value={form.duration_minutes} onChange={(e) => update('duration_minutes', e.target.value)} />
-          {formError && <p className={styles.error}>{formError}</p>}
+          {formError && <p className={styles.averror}>{formError}</p>}
           <Button type="submit" loading={saving}>
             Сохранить
           </Button>

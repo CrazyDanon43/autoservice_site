@@ -1,15 +1,15 @@
-import styles from './Field.module.css';
+import styles from './ui.module.css';
 
 export default function Input({ label, error, id, className, ...rest }) {
   return (
-    <label className={styles.field}>
-      {label && <span className={styles.label}>{label}</span>}
+    <label className={styles.fdfield}>
+      {label && <span className={styles.fdlabel}>{label}</span>}
       <input
         id={id}
-        className={[styles.control, error && styles.invalid, className].filter(Boolean).join(' ')}
+        className={[styles.fdcontrol, error && styles.fdinvalid, className].filter(Boolean).join(' ')}
         {...rest}
       />
-      {error && <span className={styles.error}>{error}</span>}
+      {error && <span className={styles.fderror}>{error}</span>}
     </label>
   );
 }

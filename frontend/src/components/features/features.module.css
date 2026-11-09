@@ -1,0 +1,285 @@
+/* ServiceCard.module.css */
+.sccard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  color: var(--color-text);
+  text-decoration: none;
+  height: 100%;
+}
+
+.sccard:hover {
+  border-color: var(--color-accent);
+  text-decoration: none;
+}
+
+.schead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scname {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.scprice {
+  font-weight: 700;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.sccategory {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.scdescription {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.scduration {
+  font-size: 13px;
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+  padding-top: 8px;
+}
+
+
+/* AppointmentCard.module.css */
+.accard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.acservice {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.acservice a {
+  color: var(--color-text);
+}
+
+.acservice a:hover {
+  color: var(--color-accent);
+}
+
+.acmeta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.acactions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+
+/* CommentsPanel.module.css */
+.cppanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cplist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cpitem {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: var(--color-surface-alt);
+}
+
+.cpmeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.cpauthor {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.cptime {
+  white-space: nowrap;
+}
+
+.cptext {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.cpextra {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.cpapprovalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.cpapprovalActions {
+  display: flex;
+  gap: 8px;
+}
+
+.cpbadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+
+.cpbadgeOk {
+  background: var(--badge-success-bg);
+  color: var(--badge-success-fg);
+}
+
+.cpbadgeNo {
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-fg);
+}
+
+.cpbadgeWait {
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-fg);
+}
+
+.cpform {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cpcheckbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.cppriceInput {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.cperror {
+  color: var(--color-danger);
+  font-size: 13px;
+  margin: 0;
+}
+
+
+/* TelegramLink.module.css */
+.tlcard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.tlcard h2 {
+  font-size: 16px;
+}
+
+.tltext {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin: 0 0 12px;
+}
+
+.tllinked {
+  font-size: 14px;
+  color: var(--color-success);
+  margin: 0;
+}
+
+.tlcodeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.tlcode {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.tlhint {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.tlactions {
+  margin-top: 12px;
+}
+
+.tlerror {
+  color: var(--color-danger);
+  font-size: 14px;
+  margin: 8px 0 0;
+}

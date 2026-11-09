@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { authApi } from '../api/auth.js';
+import { authApi } from '../api/api.js';
 
 const AuthContext = createContext(null);
 const STORAGE_KEY = 'autoservice.auth';

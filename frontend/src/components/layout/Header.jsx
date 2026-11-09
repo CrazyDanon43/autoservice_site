@@ -2,10 +2,10 @@ import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
 import { roleLabel } from '../../utils/format.js';
-import styles from './Header.module.css';
+import styles from './layout.module.css';
 
 function navClass({ isActive }) {
-  return isActive ? styles.linkActive : styles.link;
+  return isActive ? styles.hdlinkActive : styles.hdlink;
 }
 
 export default function Header() {
@@ -14,13 +14,13 @@ export default function Header() {
   const role = user ? user.role : null;
 
   return (
-    <header className={styles.header}>
-      <div className={[styles.inner, 'container'].join(' ')}>
-        <Link to="/" className={styles.logo}>
-          <span className={styles.logoMark}>D</span>
+    <header className={styles.hdheader}>
+      <div className={[styles.hdinner, 'container'].join(' ')}>
+        <Link to="/" className={styles.hdlogo}>
+          <span className={styles.hdlogoMark}>D</span>
           <span>DanonService</span>
         </Link>
-        <nav className={styles.nav}>
+        <nav className={styles.hdnav}>
           <NavLink to="/" end className={navClass}>
             Главная
           </NavLink>
@@ -53,16 +53,16 @@ export default function Header() {
             </NavLink>
           )}
         </nav>
-        <div className={styles.auth}>
-          <button type="button" className={styles.themeToggle} onClick={toggle}>
+        <div className={styles.hdauth}>
+          <button type="button" className={styles.hdthemeToggle} onClick={toggle}>
             {theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
           </button>
           {isAuthenticated ? (
             <>
-              <span className={styles.user}>
+              <span className={styles.hduser}>
                 {user.fullName} · {roleLabel(role)}
               </span>
-              <button type="button" className={styles.logout} onClick={logout}>
+              <button type="button" className={styles.hdlogout} onClick={logout}>
                 Выйти
               </button>
             </>
@@ -71,7 +71,7 @@ export default function Header() {
               <NavLink to="/login" className={navClass}>
                 Войти
               </NavLink>
-              <NavLink to="/register" className={styles.register}>
+              <NavLink to="/register" className={styles.hdregister}>
                 Регистрация
               </NavLink>
             </>

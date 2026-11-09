@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import useFetch from '../hooks/useFetch.js';
-import { appointmentsApi } from '../api/appointments.js';
+import { appointmentsApi } from '../api/api.js';
 import Modal from '../components/ui/Modal.jsx';
 import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import Badge from '../components/ui/Badge.jsx';
 import CommentsPanel from '../components/features/CommentsPanel.jsx';
 import { formatDate, formatPrice, formatTimeString } from '../utils/format.js';
-import styles from './MasterPage.module.css';
+import styles from './pages.module.css';
 
 const COLUMNS = [
   { key: 'pending', title: 'Ожидает' },
@@ -67,32 +67,32 @@ export default function MasterPage() {
 
   return (
     <section className="container">
-      <div className={styles.head}>
+      <div className={styles.mshead}>
         <h1>Рабочая доска</h1>
-        <p className={styles.hint}>Перетаскивайте заказы между колонками, чтобы менять статус.</p>
+        <p className={styles.mshint}>Перетаскивайте заказы между колонками, чтобы менять статус.</p>
       </div>
-      {dropError && <p className={styles.error}>{dropError}</p>}
+      {dropError && <p className={styles.mserror}>{dropError}</p>}
 
-      <div className={styles.board}>
+      <div className={styles.msboard}>
         {COLUMNS.map((col) => (
           <div
             key={col.key}
-            className={styles.column}
+            className={styles.mscolumn}
             onDragOver={(e) => {
               e.preventDefault();
               e.dataTransfer.dropEffect = 'move';
             }}
             onDrop={() => handleDrop(col.key)}
           >
-            <div className={styles.columnHead}>
-              <h2 className={styles.columnTitle}>{col.title}</h2>
-              <span className={styles.count}>{byStatus[col.key].length}</span>
+            <div className={styles.mscolumnHead}>
+              <h2 className={styles.mscolumnTitle}>{col.title}</h2>
+              <span className={styles.mscount}>{byStatus[col.key].length}</span>
             </div>
-            <div className={styles.columnBody}>
+            <div className={styles.mscolumnBody}>
               {byStatus[col.key].map((a) => (
                 <article
                   key={a.id}
-                  className={[styles.card, dragId === a.id ? styles.cardDragging : ''].filter(Boolean).join(' ')}
+                  className={[styles.mscard, dragId === a.id ? styles.mscardDragging : ''].filter(Boolean).join(' ')}
                   draggable
                   onDragStart={(e) => {
                     e.dataTransfer.effectAllowed = 'move';
@@ -101,40 +101,40 @@ export default function MasterPage() {
                   }}
                   onDragEnd={() => setDragId(null)}
                 >
-                  <div className={styles.cardTop}>
-                    <h3 className={styles.cardService}>{a.serviceName}</h3>
+                  <div className={styles.mscardTop}>
+                    <h3 className={styles.mscardService}>{a.serviceName}</h3>
                     <Badge status={a.status} />
                   </div>
-                  <p className={styles.cardMeta}>
+                  <p className={styles.mscardMeta}>
                     {formatDate(a.slotDate)} · {formatTimeString(a.startTime)}
                   </p>
-                  <p className={styles.cardMeta}>Клиент: {a.clientName}</p>
-                  {a.carModel && <p className={styles.cardMeta}>{a.carModel}</p>}
-                  <div className={styles.cardFoot}>
-                    <span className={styles.price}>{priceOf(a)}</span>
-                    <button type="button" className={styles.commentBtn} onClick={() => setCommentsFor(a)}>
+                  <p className={styles.mscardMeta}>Клиент: {a.clientName}</p>
+                  {a.carModel && <p className={styles.mscardMeta}>{a.carModel}</p>}
+                  <div className={styles.mscardFoot}>
+                    <span className={styles.msprice}>{priceOf(a)}</span>
+                    <button type="button" className={styles.mscommentBtn} onClick={() => setCommentsFor(a)}>
                       Комментарии
                     </button>
                   </div>
                 </article>
               ))}
-              {byStatus[col.key].length === 0 && <p className={styles.emptyCol}>Пусто</p>}
+              {byStatus[col.key].length === 0 && <p className={styles.msemptyCol}>Пусто</p>}
             </div>
           </div>
         ))}
       </div>
 
       {byStatus.cancelled.length > 0 && (
-        <div className={styles.cancelled}>
+        <div className={styles.mscancelled}>
           <h2>Отменённые</h2>
-          <div className={styles.cancelledList}>
+          <div className={styles.mscancelledList}>
             {byStatus.cancelled.map((a) => (
-              <article key={a.id} className={styles.cancelledCard}>
-                <div className={styles.cardTop}>
-                  <h3 className={styles.cardService}>{a.serviceName}</h3>
+              <article key={a.id} className={styles.mscancelledCard}>
+                <div className={styles.mscardTop}>
+                  <h3 className={styles.mscardService}>{a.serviceName}</h3>
                   <Badge status="cancelled" />
                 </div>
-                <p className={styles.cardMeta}>
+                <p className={styles.mscardMeta}>
                   {formatDate(a.slotDate)} · {formatTimeString(a.startTime)} — {a.clientName}
                 </p>
               </article>

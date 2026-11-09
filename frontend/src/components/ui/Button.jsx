@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import styles from './Button.module.css';
+import styles from './ui.module.css';
 
 export default function Button({
   variant = 'primary',
@@ -11,7 +11,7 @@ export default function Button({
   children,
   ...rest
 }) {
-  const className = [styles.button, styles[variant], styles[size], loading ? styles.loading : '']
+  const className = [styles.btbutton, styles['bt' + variant], styles['bt' + size], loading ? styles.btloading : '']
     .filter(Boolean)
     .join(' ');
 

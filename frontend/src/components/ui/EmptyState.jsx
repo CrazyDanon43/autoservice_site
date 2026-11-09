@@ -1,10 +1,10 @@
-import styles from './State.module.css';
+import styles from './ui.module.css';
 
 export default function EmptyState({ title = 'Здесь пока пусто', text }) {
   return (
-    <div className={styles.state}>
-      <p className={styles.title}>{title}</p>
-      {text && <p className={styles.text}>{text}</p>}
+    <div className={styles.ststate}>
+      <p className={styles.sttitle}>{title}</p>
+      {text && <p className={styles.sttext}>{text}</p>}
     </div>
   );
 }
