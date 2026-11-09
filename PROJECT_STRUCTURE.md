@@ -18,9 +18,9 @@
     │       ├── hooks/        useFetch
     │       ├── pages/        Страницы (по одной на маршрут)
     │       └── utils/
-    ├── html/                 Статические HTML-макеты страниц (для дизайна/Figma)
-    │   ├── assets/           Общий styles.css и theme.js
-    │   └── *.html            По одному файлу на страницу
+    ├── html/                 Статические макеты всех экранов (для дизайна/Figma)
+    │   ├── assets/           styles.css, theme.js, switcher.js
+    │   └── index.html        Все 14 экранов в одном файле с переключателем
     ├── docs/                 TZ.md, metrics.md, ux-research.md
     ├── scripts/              bundle-size.mjs
     ├── .vscode/settings.json Скрывает node_modules, dist, .npmcache из проводника
@@ -29,11 +29,11 @@
 
 ## Почему «много файлов»
 
-Каждый компонент лежит отдельно: `Component.jsx` + `Component.module.css`. Это стандарт для CSS Modules.
-Тяжёлые папки (`node_modules`, `dist`, `.npmcache`, `coverage`) скрыты в VS Code через `.vscode/settings.json`,
+Каждый компонент лежит отдельно: Component.jsx + Component.module.css. Это стандарт для CSS Modules.
+Тяжёлые папки (node_modules, dist, .npmcache, coverage) скрыты в VS Code через .vscode/settings.json,
 поэтому в проводнике виден только исходный код.
 
 ## HTML-макеты
 
-В папке `html/` — статические версии всех страниц. Откройте `html/index.html` в браузере,
-чтобы посмотреть главную, или `html/all-pages.html` — список всех макетов.
+В html/index.html — все экраны в одном файле. Сверху переключатель, в шапке — тема.
+Прямые ссылки: html/index.html#home, #services, #master, #admin и т. д.

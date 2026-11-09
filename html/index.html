@@ -3,28 +3,44 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DanonService — онлайн-запись в автосервис</title>
+  <title>DanonService — все экраны</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body><header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">D</span> DanonService</a>
-    <nav class="nav">
-      <a class="nav-link active" href="index.html">Главная</a>
-      <a class="nav-link" href="services.html">Услуги</a>
-      <a class="nav-link" href="booking.html">Запись</a>
-      <a class="nav-link" href="profile.html">Кабинет</a>
-    </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" type="button" data-theme-toggle>Тёмная тема</button>
-      <a class="nav-link" href="login.html">Войти</a>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home"><span class="logo-mark">D</span> DanonService</a>
+      <div class="header-actions">
+        <span class="muted">Статические макеты</span>
+        <button class="theme-toggle" type="button" data-theme-toggle>Тёмная тема</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="screen-switcher">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:8px">
+        <button class="sw-btn active" data-screen="home">Главная</button>
+        <button class="sw-btn" data-screen="services">Каталог</button>
+        <button class="sw-btn" data-screen="service">Услуга</button>
+        <button class="sw-btn" data-screen="booking">Запись</button>
+        <button class="sw-btn" data-screen="login">Вход</button>
+        <button class="sw-btn" data-screen="register">Регистрация</button>
+        <button class="sw-btn" data-screen="profile">Кабинет</button>
+        <button class="sw-btn" data-screen="appointment">Детали записи</button>
+        <button class="sw-btn" data-screen="master">Канбан мастера</button>
+        <button class="sw-btn" data-screen="manager">Менеджер</button>
+        <button class="sw-btn" data-screen="admin">Админ: записи</button>
+        <button class="sw-btn" data-screen="admin-staff">Админ: сотрудники</button>
+        <button class="sw-btn" data-screen="admin-services">Админ: услуги</button>
+        <button class="sw-btn" data-screen="notfound">404</button>
     </div>
   </div>
-</header>
-<main>
+
+  <div id="screens">
+<div class="screen is-active" id="screen-home">
   <section class="hero">
     <div class="container">
       <h1>DanonService</h1>
@@ -62,12 +78,295 @@
       </ul>
     </section>
   </div>
-</main>
-<footer class="site-footer">
-  <div class="container">
-    <p class="muted">DanonService · г. Москва, ул. Автозаводская, 12 · +7 (495) 000-00-00 · Пн–Сб, 09:00–18:00</p>
+</div>
+
+<div class="screen container" id="screen-services">
+  <h1>Каталог услуг</h1>
+  <div class="hero-actions" style="margin:16px 0 24px">
+    <button class="btn btn-primary btn-sm" type="button">Все</button>
+    <button class="btn btn-secondary btn-sm" type="button">Техобслуживание</button>
+    <button class="btn btn-secondary btn-sm" type="button">Диагностика</button>
+    <button class="btn btn-secondary btn-sm" type="button">Шиномонтаж</button>
+    <button class="btn btn-secondary btn-sm" type="button">Тормозная система</button>
   </div>
-</footer>
-<script src="assets/theme.js"></script>
+  <div class="grid">
+    <a class="card card-link" href="service-detail.html"><div class="card-head"><h3 class="card-title">Замена масла и масляного фильтра</h3><span class="price">2 500 ₽</span></div><p class="muted card-desc">Техобслуживание</p><p class="muted card-desc">Замена моторного масла и фильтра, проверка уровня и герметичности.</p></a>
+    <a class="card card-link" href="service-detail.html"><div class="card-head"><h3 class="card-title">Диагностика подвески</h3><span class="price">1 500 ₽</span></div><p class="muted card-desc">Диагностика</p><p class="muted card-desc">Проверка рычагов, стоек, втулок и шаровых опор на подъёмнике.</p></a>
+    <a class="card card-link" href="service-detail.html"><div class="card-head"><h3 class="card-title">Шиномонтаж (4 колеса)</h3><span class="price">3 000 ₽</span></div><p class="muted card-desc">Шиномонтаж</p><p class="muted card-desc">Снятие, монтаж и балансировка комплекта из четырёх колёс.</p></a>
+    <a class="card card-link" href="service-detail.html"><div class="card-head"><h3 class="card-title">Замена тормозных колодок</h3><span class="price">3 500 ₽</span></div><p class="muted card-desc">Тормозная система</p><p class="muted card-desc">Замена передних или задних колодок, проверка тормозных дисков.</p></a>
+    <a class="card card-link" href="service-detail.html"><div class="card-head"><h3 class="card-title">Компьютерная диагностика двигателя</h3><span class="price">2 000 ₽</span></div><p class="muted card-desc">Диагностика</p><p class="muted card-desc">Считывание ошибок ЭБУ, проверка датчиков и исполнительных механизмов.</p></a>
+    <a class="card card-link" href="service-detail.html"><div class="card-head"><h3 class="card-title">Сход-развал</h3><span class="price">2 200 ₽</span></div><p class="muted card-desc">Подвеска</p><p class="muted card-desc">Регулировка углов установки колёс на стенде.</p></a>
+  </div>
+</div>
+
+<div class="screen container" id="screen-service">
+  <div class="card" style="padding:24px">
+    <p class="muted" style="text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px">Техобслуживание</p>
+    <h1>Замена масла и масляного фильтра</h1>
+    <p class="price" style="font-size:20px;margin:0 0 8px">2 500 ₽</p>
+    <p class="muted" style="margin:0 0 16px">Длительность: 60 мин</p>
+    <p style="margin:0 0 24px">Замена моторного масла и фильтра, проверка уровня и герметичности системы.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="booking.html">Записаться</a>
+      <a class="btn btn-ghost" href="services.html">К каталогу</a>
+    </div>
+  </div>
+</div>
+
+<div class="screen container" id="screen-booking">
+  <h1>Запись на обслуживание</h1>
+  <form class="form-stack" style="max-width:720px">
+    <label class="field"><span class="label">Услуга</span>
+      <select class="select"><option>Замена масла и масляного фильтра — 2 500 ₽</option><option>Диагностика подвески — 1 500 ₽</option><option>Шиномонтаж (4 колеса) — 3 000 ₽</option></select>
+    </label>
+    <fieldset class="card" style="margin:0">
+      <legend class="label" style="padding:0 6px">Дата</legend>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-sm" type="button">пн, 10 ноября</button>
+        <button class="btn btn-secondary btn-sm" type="button">вт, 11 ноября</button>
+        <button class="btn btn-secondary btn-sm" type="button">ср, 12 ноября</button>
+        <button class="btn btn-secondary btn-sm" type="button">чт, 13 ноября</button>
+      </div>
+    </fieldset>
+    <fieldset class="card" style="margin:0">
+      <legend class="label" style="padding:0 6px">Время</legend>
+      <div class="hero-actions">
+        <button class="btn btn-secondary btn-sm" type="button">09:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">10:00</button>
+        <button class="btn btn-primary btn-sm" type="button">11:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">13:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">15:00</button>
+        <button class="btn btn-secondary btn-sm" type="button">16:00</button>
+      </div>
+    </fieldset>
+    <label class="field"><span class="label">Автомобиль</span><input class="input" type="text" placeholder="Например, Toyota Camry 2020" /></label>
+    <label class="field"><span class="label">Комментарий</span><textarea class="textarea" rows="3" placeholder="Что нужно учесть"></textarea></label>
+    <button class="btn btn-primary" type="submit" style="align-self:flex-start">Подтвердить запись</button>
+  </form>
+</div>
+
+<div class="screen container" id="screen-login">
+  <div class="card auth-card">
+    <h1>Вход</h1>
+    <form class="form-stack">
+      <label class="field"><span class="label">Email</span><input class="input" type="email" placeholder="client@autoservice.ru" /></label>
+      <label class="field"><span class="label">Пароль</span><input class="input" type="password" placeholder="••••••••" /></label>
+      <button class="btn btn-primary" type="submit">Войти</button>
+    </form>
+    <p class="muted" style="margin-top:16px">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+  </div>
+</div>
+
+<div class="screen container" id="screen-register">
+  <div class="card auth-card">
+    <h1>Регистрация</h1>
+    <form class="form-stack">
+      <label class="field"><span class="label">ФИО</span><input class="input" type="text" placeholder="Иван Иванов" /></label>
+      <label class="field"><span class="label">Email</span><input class="input" type="email" placeholder="you@example.ru" /></label>
+      <label class="field"><span class="label">Телефон</span><input class="input" type="tel" placeholder="+7 900 000-00-00" /></label>
+      <label class="field"><span class="label">Пароль</span><input class="input" type="password" /></label>
+      <label class="field"><span class="label">Повторите пароль</span><input class="input" type="password" /></label>
+      <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+    </form>
+    <p class="muted" style="margin-top:16px">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+  </div>
+</div>
+
+<div class="screen container" id="screen-profile">
+  <h1>Личный кабинет</h1>
+  <div class="card" style="margin-bottom:24px">
+    <p style="font-weight:700;margin:0 0 4px">Алексей Смирнов</p>
+    <p class="muted" style="margin:0">client@autoservice.ru</p>
+    <p class="muted" style="margin:0">+7 900 000-00-04</p>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <h2 style="font-size:16px">Telegram</h2>
+    <p class="muted">Аккаунт привязан к Telegram. Уведомления будут приходить в чат.</p>
+  </div>
+
+  <h2>Мои записи</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <article class="card">
+      <div class="card-head"><h3 class="card-title">Замена масла и масляного фильтра</h3><span class="badge badge-confirmed">Подтверждена</span></div>
+      <p class="muted" style="margin:6px 0 0">10 ноября 2026 в 10:00</p>
+      <p class="muted" style="margin:4px 0 0">2 500 ₽ · 60 мин</p>
+      <p class="muted" style="margin:4px 0 0">Мастер: Иван Петров</p>
+      <div class="hero-actions" style="margin-top:10px"><a class="btn btn-secondary btn-sm" href="appointment-detail.html">Подробнее</a><button class="btn btn-danger btn-sm" type="button">Отменить</button></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><h3 class="card-title">Компьютерная диагностика двигателя</h3><span class="badge badge-progress">В работе</span></div>
+      <p class="muted" style="margin:6px 0 0">11 ноября 2026 в 12:00</p>
+      <p class="muted" style="margin:4px 0 0">2 000 ₽ · 60 мин</p>
+      <p class="muted" style="margin:4px 0 0">Мастер: Иван Петров</p>
+      <div class="hero-actions" style="margin-top:10px"><a class="btn btn-secondary btn-sm" href="appointment-detail.html">Подробнее</a></div>
+    </article>
+  </div>
+</div>
+
+<div class="screen container" id="screen-appointment">
+  <div class="card" style="padding:24px">
+    <div class="card-head"><h1 style="margin:0;font-size:22px">Замена масла и масляного фильтра</h1><span class="badge badge-confirmed">Подтверждена</span></div>
+    <dl class="dl" style="margin-top:16px">
+      <div class="dl-row"><dt>Дата</dt><dd>10 ноября 2026</dd></div>
+      <div class="dl-row"><dt>Время</dt><dd>10:00 — 11:00</dd></div>
+      <div class="dl-row"><dt>Стоимость</dt><dd>3 500 ₽ <span class="badge badge-confirmed" style="margin-left:8px">итоговая</span></dd></div>
+      <div class="dl-row"><dt>Клиент</dt><dd>Алексей Смирнов</dd></div>
+      <div class="dl-row"><dt>Мастер</dt><dd>Иван Петров</dd></div>
+      <div class="dl-row"><dt>Автомобиль</dt><dd>Toyota Camry 2020</dd></div>
+    </dl>
+
+    <div class="card" style="background:var(--surface-alt);margin-bottom:16px">
+      <div class="card-head"><strong>Итоговая цена</strong></div>
+      <div class="hero-actions" style="margin-top:8px"><input class="input" style="max-width:120px" type="number" placeholder="3500" /><button class="btn btn-primary btn-sm" type="button">Сохранить цену</button></div>
+      <p class="muted" style="margin:8px 0 0;font-size:12px">Пусто — вернуть базовую цену услуги.</p>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="button">Подтвердить</button>
+      <button class="btn btn-secondary" type="button">В работу</button>
+      <button class="btn btn-danger" type="button">Отменить запись</button>
+    </div>
+
+    <h2 style="margin-top:24px;font-size:16px">Комментарии</h2>
+    <div class="comment">
+      <div class="comment-meta"><span><strong>Иван Петров</strong> · Мастер</span><span>09.11.2026, 14:20</span></div>
+      <p style="margin:0">Нужна замена тормозных дисков, износ критический.</p>
+      <p style="margin:6px 0 0;font-weight:600;color:var(--accent)">Доп. работы: 1 000 ₽</p>
+      <div class="hero-actions" style="margin-top:8px"><span class="badge badge-confirmed">Требует согласования</span><button class="btn btn-primary btn-sm" type="button">Согласен</button><button class="btn btn-danger btn-sm" type="button">Отказаться</button></div>
+    </div>
+    <p style="margin-top:16px"><a href="profile.html">Назад</a></p>
+  </div>
+</div>
+
+<div class="screen container" id="screen-master">
+  <h1>Рабочая доска</h1>
+  <p class="muted" style="margin:0 0 16px">Перетаскивайте заказы между колонками, чтобы менять статус.</p>
+  <div class="kanban">
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>Ожидает</h2><span class="kanban-count">1</span></div>
+      <div class="kanban-card"><h3>Шиномонтаж (4 колеса)</h3><p class="muted">11 ноября · 13:00</p><p class="muted">Клиент: Мария Ковалёва</p><div class="kanban-card-foot"><span class="price">3 000 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>Подтверждена</h2><span class="kanban-count">2</span></div>
+      <div class="kanban-card"><h3>Замена масла и масляного фильтра</h3><p class="muted">10 ноября · 10:00</p><p class="muted">Клиент: Алексей Смирнов</p><div class="kanban-card-foot"><span class="price">2 500 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+      <div class="kanban-card"><h3>Замена тормозных колодок</h3><p class="muted">11 ноября · 15:00</p><p class="muted">Клиент: Мария Ковалёва</p><div class="kanban-card-foot"><span class="price">3 500 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>В работе</h2><span class="kanban-count">1</span></div>
+      <div class="kanban-card"><h3>Компьютерная диагностика двигателя</h3><p class="muted">11 ноября · 12:00</p><p class="muted">Клиент: Алексей Смирнов</p><div class="kanban-card-foot"><span class="price">2 000 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+    <div class="kanban-col">
+      <div class="kanban-head"><h2>Выполнена</h2><span class="kanban-count">1</span></div>
+      <div class="kanban-card"><h3>Сход-развал</h3><p class="muted">08 ноября · 11:00</p><p class="muted">Клиент: Алексей Смирнов</p><div class="kanban-card-foot"><span class="price">2 200 ₽</span><a href="appointment-detail.html">Комментарии</a></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="screen container" id="screen-manager">
+  <h1>Кабинет менеджера</h1>
+  <div class="field" style="max-width:280px"><span class="label">Статус</span><select class="select"><option>Все статусы</option><option>Ожидает</option><option>Подтверждена</option><option>В работе</option><option>Выполнена</option></select></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Дата</th><th>Время</th><th>Клиент</th><th>Услуга</th><th>Мастер</th><th>Статус</th><th>Цена</th><th>Комментарии</th></tr></thead>
+      <tbody>
+        <tr><td>10.11.2026</td><td>10:00</td><td>Алексей Смирнов</td><td>Замена масла</td><td>Иван Петров</td><td><span class="badge badge-confirmed">Подтверждена</span></td><td><span class="price">3 500 ₽</span> <span class="muted">изм.</span></td><td><a href="appointment-detail.html">Открыть</a></td></tr>
+        <tr><td>11.11.2026</td><td>12:00</td><td>Алексей Смирнов</td><td>Диагностика двигателя</td><td>Иван Петров</td><td><span class="badge badge-progress">В работе</span></td><td><span class="price">2 000 ₽</span></td><td><a href="appointment-detail.html">Открыть</a></td></tr>
+        <tr><td>11.11.2026</td><td>13:00</td><td>Мария Ковалёва</td><td>Шиномонтаж</td><td>Пётр Соколов</td><td><span class="badge badge-pending">Ожидает</span></td><td><span class="price">3 000 ₽</span> <button class="btn btn-ghost btn-sm" type="button">Изменить</button></td><td><a href="appointment-detail.html">Открыть</a></td></tr>
+        <tr><td>11.11.2026</td><td>15:00</td><td>Мария Ковалёва</td><td>Замена колодок</td><td>Пётр Соколов</td><td><span class="badge badge-pending">Ожидает</span></td><td><span class="price">3 500 ₽</span></td><td><a href="appointment-detail.html">Открыть</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination"><button class="btn btn-secondary btn-sm" type="button">Назад</button><span class="muted">Страница 1 из 2</span><button class="btn btn-secondary btn-sm" type="button">Вперёд</button></div>
+</div>
+
+<div class="screen container" id="screen-admin">
+  <h1>Панель администратора</h1>
+  <div class="field" style="max-width:280px"><span class="label">Статус</span><select class="select"><option>Все статусы</option><option>Ожидает</option><option>Подтверждена</option><option>В работе</option><option>Выполнена</option><option>Отменена</option></select></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Дата</th><th>Время</th><th>Клиент</th><th>Услуга</th><th>Мастер</th><th>Статус</th><th>Действия</th></tr></thead>
+      <tbody>
+        <tr><td>10.11.2026</td><td>10:00</td><td>Алексей Смирнов</td><td>Замена масла</td><td>Иван Петров</td><td><span class="badge badge-confirmed">Подтверждена</span></td><td><a href="appointment-detail.html">Открыть</a> · <button class="btn btn-danger btn-sm" type="button">Отменить</button></td></tr>
+        <tr><td>11.11.2026</td><td>12:00</td><td>Алексей Смирнов</td><td>Диагностика двигателя</td><td>Иван Петров</td><td><span class="badge badge-progress">В работе</span></td><td><a href="appointment-detail.html">Открыть</a></td></tr>
+        <tr><td>11.11.2026</td><td>13:00</td><td>Мария Ковалёва</td><td>Шиномонтаж</td><td>—</td><td><span class="badge badge-pending">Ожидает</span></td><td><a href="appointment-detail.html">Открыть</a> · <button class="btn btn-secondary btn-sm" type="button">Назначить</button></td></tr>
+        <tr><td>11.11.2026</td><td>15:00</td><td>Мария Ковалёва</td><td>Замена колодок</td><td>Пётр Соколов</td><td><span class="badge badge-pending">Ожидает</span></td><td><a href="appointment-detail.html">Открыть</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination"><button class="btn btn-secondary btn-sm" type="button">Назад</button><span class="muted">Страница 1 из 2</span><button class="btn btn-secondary btn-sm" type="button">Вперёд</button></div>
+</div>
+
+<div class="screen container" id="screen-admin-staff">
+  <div class="card-head" style="margin-bottom:16px"><h1 style="margin:0">Сотрудники</h1><button class="btn btn-primary" type="button">Добавить сотрудника</button></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ФИО</th><th>Email</th><th>Телефон</th><th>Роль</th><th>Доступ</th><th>Действия</th></tr></thead>
+      <tbody>
+        <tr><td>Администратор Системы</td><td>admin@autoservice.ru</td><td>+7 900 000-00-01</td><td>Администратор</td><td>Активен</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Заблокировать</button></td></tr>
+        <tr><td>Иван Петров</td><td>master@autoservice.ru</td><td>+7 900 000-00-02</td><td>Мастер</td><td>Активен</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Заблокировать</button></td></tr>
+        <tr><td>Менеджер Сервиса</td><td>manager@autoservice.ru</td><td>+7 900 000-00-06</td><td>Менеджер</td><td>Активен</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Заблокировать</button></td></tr>
+        <tr><td>Пётр Соколов</td><td>master2@autoservice.ru</td><td>+7 900 000-00-03</td><td>Мастер</td><td>Заблокирован</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-secondary btn-sm" type="button">Разблокировать</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:24px;max-width:520px">
+    <h2 style="font-size:16px">Новый сотрудник</h2>
+    <form class="form-stack">
+      <label class="field"><span class="label">ФИО</span><input class="input" type="text" /></label>
+      <label class="field"><span class="label">Email</span><input class="input" type="email" /></label>
+      <label class="field"><span class="label">Телефон</span><input class="input" type="tel" /></label>
+      <label class="field"><span class="label">Роль</span><select class="select"><option>Мастер</option><option>Менеджер</option><option>Администратор</option></select></label>
+      <label class="field"><span class="label">Пароль</span><input class="input" type="password" /></label>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<div class="screen container" id="screen-admin-services">
+  <div class="card-head" style="margin-bottom:16px"><h1 style="margin:0">Услуги</h1><button class="btn btn-primary" type="button">Добавить услугу</button></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Название</th><th>Категория</th><th>Цена</th><th>Длительность</th><th>Статус</th><th>Действия</th></tr></thead>
+      <tbody>
+        <tr><td>Замена масла и масляного фильтра</td><td>Техобслуживание</td><td>2 500 ₽</td><td>60 мин</td><td>Активна</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Скрыть</button></td></tr>
+        <tr><td>Диагностика подвески</td><td>Диагностика</td><td>1 500 ₽</td><td>60 мин</td><td>Активна</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Скрыть</button></td></tr>
+        <tr><td>Шиномонтаж (4 колеса)</td><td>Шиномонтаж</td><td>3 000 ₽</td><td>60 мин</td><td>Активна</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-danger btn-sm" type="button">Скрыть</button></td></tr>
+        <tr><td>Сход-развал</td><td>Подвеска</td><td>2 200 ₽</td><td>90 мин</td><td>Скрыта</td><td><button class="btn btn-secondary btn-sm" type="button">Изменить</button> <button class="btn btn-secondary btn-sm" type="button">Показать</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:24px;max-width:520px">
+    <h2 style="font-size:16px">Новая услуга</h2>
+    <form class="form-stack">
+      <label class="field"><span class="label">Название</span><input class="input" type="text" /></label>
+      <label class="field"><span class="label">Категория</span><input class="input" type="text" /></label>
+      <label class="field"><span class="label">Описание</span><textarea class="textarea" rows="3"></textarea></label>
+      <label class="field"><span class="label">Цена, ₽</span><input class="input" type="number" /></label>
+      <label class="field"><span class="label">Длительность, мин</span><input class="input" type="number" value="60" /></label>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<div class="screen container" id="screen-notfound">
+  <div class="state" style="max-width:480px;margin:48px auto">
+    <h1>Страница не найдена</h1>
+    <p class="muted">Запрошенная страница не существует или была перемещена.</p>
+    <a class="btn btn-secondary" href="index.html">На главную</a>
+  </div>
+</div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="muted">DanonService · г. Москва, ул. Автозаводская, 12 · +7 (495) 000-00-00 · Пн–Сб, 09:00–18:00</p>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js"></script>
+  <script src="assets/switcher.js"></script>
 </body>
 </html>
