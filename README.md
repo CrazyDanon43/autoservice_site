@@ -1,6 +1,16 @@
-# Автосервис — онлайн-запись
+# DanonService — онлайн-запись в автосервис
 
-Веб-сервис записи на обслуживание в автосервис с ролевой системой (клиент, мастер, администратор) и двусторонней интеграцией с Telegram-ботом.
+Веб-сервис записи на обслуживание в автосервис с ролевой системой (клиент, мастер, менеджер, администратор) и двусторонней интеграцией с Telegram-ботом.
+
+## Возможности
+
+- Онлайн-запись: услуга, дата и свободный слот, без пересечения занятых слотов.
+- Канбан-доска мастера: заказы перетаскиваются мышью между колонками статусов.
+- Комментарии к записям от мастера, менеджера и администратора.
+- Менеджер корректирует итоговую цену на основе комментариев мастера.
+- Администратор управляет услугами (название, описание, цена, длительность) и сотрудниками.
+- Telegram: привязка аккаунта, уведомления, команды /my, /book, /cancel.
+- Светлая и тёмная темы интерфейса.
 
 ## Стек
 
@@ -35,6 +45,7 @@
 | Роль | Email | Пароль |
 | --- | --- | --- |
 | Администратор | admin@autoservice.ru | password123 |
+| Менеджер | manager@autoservice.ru | password123 |
 | Мастер | master@autoservice.ru | password123 |
 | Мастер | master2@autoservice.ru | password123 |
 | Клиент | client@autoservice.ru | password123 |
@@ -87,8 +98,11 @@ Frontend на http://localhost:5173 проксирует /api на http://localh
 | POST | /api/appointments | client/admin | Создать запись |
 | GET | /api/appointments/mine | client | Мои записи |
 | GET | /api/appointments/master | master/admin | Записи мастера |
-| GET | /api/appointments | admin | Все записи (пагинация ?page=&limit=&status=) |
+| GET | /api/appointments | admin/manager | Все записи (пагинация ?page=&limit=&status=) |
 | GET | /api/appointments/:id | role | Детали записи |
+| GET | /api/appointments/:id/comments | role | Комментарии к записи |
+| POST | /api/appointments/:id/comments | master/manager/admin | Добавить комментарий |
+| PATCH | /api/appointments/:id/price | manager/admin | Установить итоговую цену |
 | POST | /api/appointments/:id/cancel | client/admin | Отменить запись |
 | PATCH | /api/appointments/:id/status | master/admin | Сменить статус |
 | PATCH | /api/appointments/:id/assign | admin | Назначить мастера |

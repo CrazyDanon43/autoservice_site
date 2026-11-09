@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT UNIQUE NOT NULL,
   phone TEXT,
   password_hash TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('client', 'master', 'admin')),
+  role TEXT NOT NULL CHECK (role IN ('client', 'master', 'admin', 'manager')),
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS appointments (
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'in_progress', 'completed', 'cancelled')),
   car_model TEXT,
   notes TEXT,
+  final_price_rub INTEGER,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -58,9 +59,35 @@ CREATE TABLE IF NOT EXISTS telegram_codes (
   used_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS appointment_comments (
+  id SERIAL PRIMARY KEY,
+  appointment_id INTEGER NOT NULL REFERENCES appointments(id) ON DELETE CASCADE,
+  author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  text TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_comments_appointment ON appointment_comments (appointment_id, created_at);
 `;
 
-// Для уже существующих баз, где уникального индекса на user_id не было
+const ensureRoleManager = `
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint c
+    WHERE c.conname = 'users_role_check' AND c.conrelid = 'users'::regclass
+      AND pg_get_constraintdef(c.oid) NOT LIKE '%manager%'
+  ) THEN
+    ALTER TABLE users DROP CONSTRAINT users_role_check;
+    ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('client', 'master', 'admin', 'manager'));
+  END IF;
+END
+$$;
+`;
+
+const ensurePriceColumn = `ALTER TABLE appointments ADD COLUMN IF NOT EXISTS final_price_rub INTEGER;`;
+
 const ensureUserUnique = `
 DO $$
 BEGIN
@@ -73,6 +100,8 @@ $$;
 
 export async function migrate() {
   await pool.query(schema);
+  await pool.query(ensureRoleManager);
+  await pool.query(ensurePriceColumn);
   await pool.query(ensureUserUnique);
 }
 

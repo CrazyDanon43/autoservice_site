@@ -58,6 +58,7 @@ export function statusMeta(status) {
 const ROLE_LABELS = {
   client: 'Клиент',
   master: 'Мастер',
+  manager: 'Менеджер',
   admin: 'Администратор',
 };
 

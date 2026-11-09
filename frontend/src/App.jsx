@@ -16,6 +16,7 @@ const MasterPage = lazy(() => import('./pages/MasterPage.jsx'));
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 const AdminStaffPage = lazy(() => import('./pages/AdminStaffPage.jsx'));
 const AdminServicesPage = lazy(() => import('./pages/AdminServicesPage.jsx'));
+const ManagerPage = lazy(() => import('./pages/ManagerPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
 // МЕТРИКА: React.lazy + Suspense разбивают бандл на чанки по страницам.
@@ -58,6 +59,14 @@ export default function App() {
             element={
               <ProtectedRoute roles={['master', 'admin']}>
                 <MasterPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/manager"
+            element={
+              <ProtectedRoute roles={['manager', 'admin']}>
+                <ManagerPage />
               </ProtectedRoute>
             }
           />

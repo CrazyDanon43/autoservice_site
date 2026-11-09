@@ -8,6 +8,7 @@ import Badge from '../components/ui/Badge.jsx';
 import Button from '../components/ui/Button.jsx';
 import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
+import CommentsPanel from '../components/features/CommentsPanel.jsx';
 import { formatDate, formatPrice, formatTimeString } from '../utils/format.js';
 import styles from './AppointmentDetailPage.module.css';
 
@@ -22,12 +23,13 @@ export default function AppointmentDetailPage() {
   const { user, token } = useAuth();
   const { data: appointment, loading, error, refetch } = useFetch(() => appointmentsApi.get(id, token), [id, token]);
   const { data: staff } = useFetch(
-    () => (user && user.role === 'admin' ? usersApi.listStaff(token) : Promise.resolve([])),
+    () => (user && (user.role === 'admin' || user.role === 'manager') ? usersApi.listStaff(token) : Promise.resolve([])),
     [user, token]
   );
   const [actionError, setActionError] = useState('');
   const [busy, setBusy] = useState(false);
   const [masterId, setMasterId] = useState('');
+  const [priceValue, setPriceValue] = useState('');
 
   const role = user ? user.role : null;
 
@@ -61,10 +63,13 @@ export default function AppointmentDetailPage() {
   if (!appointment) return null;
 
   const masters = (staff || []).filter((u) => u.role === 'master' && u.isActive);
-  const canCancel =
-    role === 'admin' || (role === 'client' && user && appointment.clientId === user.id);
+  const canCancel = role === 'admin' || (role === 'client' && user && appointment.clientId === user.id);
   const canCancelStatus = appointment.status === 'pending' || appointment.status === 'confirmed';
-  const backLink = role === 'admin' ? '/admin' : role === 'master' ? '/master' : '/profile';
+  const backLink = role === 'admin' ? '/admin' : role === 'master' ? '/master' : role === 'manager' ? '/manager' : '/profile';
+  const canComment = role === 'admin' || role === 'manager' || (role === 'master' && user && appointment.masterId === user.id);
+  const canPrice = role === 'admin' || role === 'manager';
+  const edited = appointment.finalPriceRub !== null && appointment.finalPriceRub !== undefined;
+  const effective = edited ? appointment.finalPriceRub : appointment.priceRub;
 
   return (
     <section className="container">
@@ -87,7 +92,10 @@ export default function AppointmentDetailPage() {
           </div>
           <div>
             <dt>Стоимость</dt>
-            <dd>{formatPrice(appointment.priceRub)}</dd>
+            <dd>
+              {formatPrice(effective)}
+              {edited && <span className={styles.priceHint}>итоговая</span>}
+            </dd>
           </div>
           <div>
             <dt>Клиент</dt>
@@ -112,6 +120,30 @@ export default function AppointmentDetailPage() {
         </dl>
 
         {actionError && <p className={styles.error}>{actionError}</p>}
+
+        {canPrice && (
+          <div className={styles.priceBlock}>
+            <span className={styles.priceLabel}>Итоговая цена</span>
+            <input
+              type="number"
+              min="0"
+              value={priceValue}
+              onChange={(e) => setPriceValue(e.target.value)}
+              placeholder={String(effective)}
+              className={styles.select}
+            />
+            <Button
+              size="sm"
+              loading={busy}
+              onClick={() =>
+                run(() => appointmentsApi.setPrice(appointment.id, priceValue === '' ? null : Number(priceValue), token))
+              }
+            >
+              Сохранить цену
+            </Button>
+            <span className={styles.priceNote}>Пусто — вернуть базовую цену услуги.</span>
+          </div>
+        )}
 
         <div className={styles.actions}>
           {role === 'master' &&
@@ -152,6 +184,11 @@ export default function AppointmentDetailPage() {
               Отменить запись
             </Button>
           )}
+        </div>
+
+        <div className={styles.comments}>
+          <h2>Комментарии</h2>
+          <CommentsPanel appointmentId={appointment.id} canAdd={canComment} />
         </div>
 
         <p className={styles.back}>

@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import { roleLabel } from '../../utils/format.js';
 import styles from './Header.module.css';
 
@@ -9,13 +10,15 @@ function navClass({ isActive }) {
 
 export default function Header() {
   const { user, isAuthenticated, logout } = useAuth();
+  const { theme, toggle } = useTheme();
   const role = user ? user.role : null;
 
   return (
     <header className={styles.header}>
       <div className={[styles.inner, 'container'].join(' ')}>
         <Link to="/" className={styles.logo}>
-          Автосервис
+          <span className={styles.logoMark}>D</span>
+          <span>DanonService</span>
         </Link>
         <nav className={styles.nav}>
           <NavLink to="/" end className={navClass}>
@@ -39,6 +42,11 @@ export default function Header() {
               Рабочий кабинет
             </NavLink>
           )}
+          {isAuthenticated && (role === 'manager' || role === 'admin') && (
+            <NavLink to="/manager" className={navClass}>
+              Менеджер
+            </NavLink>
+          )}
           {isAuthenticated && role === 'admin' && (
             <NavLink to="/admin" className={navClass}>
               Админка
@@ -46,6 +54,9 @@ export default function Header() {
           )}
         </nav>
         <div className={styles.auth}>
+          <button type="button" className={styles.themeToggle} onClick={toggle}>
+            {theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
+          </button>
           {isAuthenticated ? (
             <>
               <span className={styles.user}>

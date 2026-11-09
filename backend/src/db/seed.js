@@ -6,6 +6,7 @@ const PASSWORD = 'password123';
 
 const usersSeed = [
   { fullName: 'Администратор Системы', email: 'admin@autoservice.ru', phone: '+7 900 000-00-01', role: 'admin' },
+  { fullName: 'Менеджер Сервиса', email: 'manager@autoservice.ru', phone: '+7 900 000-00-06', role: 'manager' },
   { fullName: 'Иван Петров', email: 'master@autoservice.ru', phone: '+7 900 000-00-02', role: 'master' },
   { fullName: 'Пётр Соколов', email: 'master2@autoservice.ru', phone: '+7 900 000-00-03', role: 'master' },
   { fullName: 'Алексей Смирнов', email: 'client@autoservice.ru', phone: '+7 900 000-00-04', role: 'client' },

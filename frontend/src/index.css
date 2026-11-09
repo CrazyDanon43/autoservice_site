@@ -1,15 +1,49 @@
 :root {
   --color-accent: #c2410c;
   --color-accent-dark: #9a3412;
-  --color-bg: #f8f9fa;
+  --color-bg: #f7f8fa;
   --color-surface: #ffffff;
+  --color-surface-alt: #f1f3f6;
   --color-text: #1f2937;
   --color-muted: #6b7280;
-  --color-border: #d1d5db;
+  --color-border: #d8dbe0;
   --color-danger: #b91c1c;
   --color-success: #15803d;
+  --badge-neutral-bg: #f1f3f6;
+  --badge-neutral-fg: #6b7280;
+  --badge-accent-bg: #fff1e6;
+  --badge-accent-fg: #c2410c;
+  --badge-progress-bg: #1f2937;
+  --badge-progress-fg: #ffffff;
+  --badge-success-bg: #e7f6ec;
+  --badge-success-fg: #15803d;
+  --badge-danger-bg: #fdecec;
+  --badge-danger-fg: #b91c1c;
   --radius: 4px;
   --font: 'Roboto', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+[data-theme='dark'] {
+  --color-accent: #f97316;
+  --color-accent-dark: #ea580c;
+  --color-bg: #0f131a;
+  --color-surface: #1a2029;
+  --color-surface-alt: #222a36;
+  --color-text: #e6e9ee;
+  --color-muted: #9aa4b2;
+  --color-border: #2c3542;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --badge-neutral-bg: #222a36;
+  --badge-neutral-fg: #9aa4b2;
+  --badge-accent-bg: rgba(249, 115, 22, 0.16);
+  --badge-accent-fg: #fb923c;
+  --badge-progress-bg: #e6e9ee;
+  --badge-progress-fg: #1a2029;
+  --badge-success-bg: rgba(74, 222, 128, 0.14);
+  --badge-success-fg: #4ade80;
+  --badge-danger-bg: rgba(248, 113, 113, 0.14);
+  --badge-danger-fg: #f87171;
 }
 
 * {
@@ -69,7 +103,7 @@ ul {
 
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 16px;
 }

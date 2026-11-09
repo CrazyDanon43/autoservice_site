@@ -7,33 +7,35 @@
   line-height: 1.4;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  white-space: nowrap;
 }
 
 .neutral {
-  background: #f3f4f6;
-  color: var(--color-muted);
+  background: var(--badge-neutral-bg);
+  color: var(--badge-neutral-fg);
+  border-color: transparent;
 }
 
 .accent {
-  background: #fff7ed;
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-fg);
+  border-color: transparent;
 }
 
 .success {
-  background: #f0fdf4;
-  color: var(--color-success);
-  border-color: var(--color-success);
+  background: var(--badge-success-bg);
+  color: var(--badge-success-fg);
+  border-color: transparent;
 }
 
 .danger {
-  background: #fef2f2;
-  color: var(--color-danger);
-  border-color: var(--color-danger);
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-fg);
+  border-color: transparent;
 }
 
 .progress {
-  background: #1f2937;
-  color: #ffffff;
-  border-color: #1f2937;
+  background: var(--badge-progress-bg);
+  color: var(--badge-progress-fg);
+  border-color: transparent;
 }

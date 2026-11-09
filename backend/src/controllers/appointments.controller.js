@@ -9,6 +9,8 @@ import {
 } from '../services/appointment.query.js';
 import { notifyAssigned, notifyCancelled, notifyCreated, notifyStatusChanged } from '../services/telegram.service.js';
 
+const MASTER_STATUSES = ['pending', 'confirmed', 'in_progress', 'completed'];
+
 export async function create(req, res, next) {
   try {
     if (req.user.role !== 'client' && req.user.role !== 'admin') {
@@ -144,7 +146,7 @@ export async function updateStatus(req, res, next) {
     if (!(role === 'admin' || (role === 'master' && isAssigned))) {
       throw new HttpError(403, 'Недостаточно прав');
     }
-    if (role === 'master' && !['confirmed', 'in_progress', 'completed'].includes(status)) {
+    if (role === 'master' && !MASTER_STATUSES.includes(status)) {
       throw new HttpError(403, 'Мастер не может установить этот статус');
     }
 
@@ -203,6 +205,71 @@ export async function assignMaster(req, res, next) {
     } finally {
       client.release();
     }
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function listComments(req, res, next) {
+  try {
+    const appt = await findRawAppointment(req.params.id);
+    if (!appt) throw new HttpError(404, 'Запись не найдена');
+
+    const role = req.user.role;
+    if (role === 'client' && appt.client_id !== req.user.id) throw new HttpError(403, 'Недостаточно прав');
+    if (role === 'master' && appt.master_id !== req.user.id) throw new HttpError(403, 'Недостаточно прав');
+
+    const { rows } = await pool.query(
+      'SELECT c.id, c.appointment_id, c.text, c.created_at, u.full_name AS author_name, u.role AS author_role FROM appointment_comments c JOIN users u ON u.id = c.author_id WHERE c.appointment_id = $1 ORDER BY c.created_at ASC',
+      [appt.id]
+    );
+    res.json(rows);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function addComment(req, res, next) {
+  try {
+    const appt = await findRawAppointment(req.params.id);
+    if (!appt) throw new HttpError(404, 'Запись не найдена');
+
+    const role = req.user.role;
+    const isAssigned = appt.master_id === req.user.id;
+    const canComment = role === 'admin' || role === 'manager' || (role === 'master' && isAssigned);
+    if (!canComment) throw new HttpError(403, 'Недостаточно прав');
+
+    const text = ((req.body && req.body.text) || '').trim();
+    if (!text) throw new HttpError(400, 'Комментарий не может быть пустым');
+
+    const { rows } = await pool.query(
+      'INSERT INTO appointment_comments (appointment_id, author_id, text) VALUES ($1, $2, $3) RETURNING id',
+      [appt.id, req.user.id, text]
+    );
+    const { rows: full } = await pool.query(
+      'SELECT c.id, c.appointment_id, c.text, c.created_at, u.full_name AS author_name, u.role AS author_role FROM appointment_comments c JOIN users u ON u.id = c.author_id WHERE c.id = $1',
+      [rows[0].id]
+    );
+    res.status(201).json(full[0]);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function setPrice(req, res, next) {
+  try {
+    const appt = await findRawAppointment(req.params.id);
+    if (!appt) throw new HttpError(404, 'Запись не найдена');
+
+    const { finalPrice } = req.body || {};
+    let value = null;
+    if (finalPrice !== null && finalPrice !== undefined && finalPrice !== '') {
+      value = Number(finalPrice);
+      if (!Number.isFinite(value) || value < 0) throw new HttpError(400, 'Некорректная цена');
+    }
+
+    await pool.query('UPDATE appointments SET final_price_rub = $1, updated_at = now() WHERE id = $2', [value, appt.id]);
+    res.json(await fetchAppointment(appt.id));
   } catch (err) {
     next(err);
   }

@@ -18,6 +18,7 @@ export default function LoginPage() {
   function redirectByRole(role) {
     if (role === 'admin') return '/admin';
     if (role === 'master') return '/master';
+    if (role === 'manager') return '/manager';
     return from;
   }
 
