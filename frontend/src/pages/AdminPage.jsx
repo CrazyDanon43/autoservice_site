@@ -12,6 +12,7 @@ import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import Pagination from '../components/ui/Pagination.jsx';
 import { formatDate, formatTimeString } from '../utils/format.js';
+import AdminNav from '../components/layout/AdminNav.jsx';
 import styles from './pages.module.css';
 
 export default function AdminPage() {
@@ -58,6 +59,7 @@ export default function AdminPage() {
 
   return (
     <section className="container">
+      <AdminNav />
       <h1>Панель администратора</h1>
       <div className={styles.adtoolbar}>
         <Select

@@ -10,6 +10,7 @@ import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { formatPrice } from '../utils/format.js';
+import AdminNav from '../components/layout/AdminNav.jsx';
 import styles from './pages.module.css';
 
 const EMPTY_FORM = { name: '', category: '', description: '', price_rub: '', duration_minutes: '60' };
@@ -90,6 +91,7 @@ export default function AdminServicesPage() {
 
   return (
     <section className="container">
+      <AdminNav />
       <div className={styles.avhead}>
         <h1>Услуги</h1>
         <Button onClick={openCreate}>Добавить услугу</Button>

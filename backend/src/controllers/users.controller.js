@@ -16,7 +16,7 @@ function mapUser(row) {
 export async function listStaff(req, res, next) {
   try {
     const { rows } = await pool.query(
-      "SELECT id, full_name, email, phone, role, is_active FROM users WHERE role IN ('master', 'admin') ORDER BY created_at"
+      "SELECT id, full_name, email, phone, role, is_active FROM users WHERE role IN ('master', 'manager', 'admin') ORDER BY created_at"
     );
     res.json(rows.map(mapUser));
   } catch (err) {
@@ -30,7 +30,7 @@ export async function createStaff(req, res, next) {
     if (!fullName || !fullName.trim()) throw new HttpError(400, 'Укажите ФИО');
     if (!email || !email.includes('@')) throw new HttpError(400, 'Некорректный email');
     if (!password || password.length < 6) throw new HttpError(400, 'Пароль должен содержать минимум 6 символов');
-    if (!['master', 'admin'].includes(role)) throw new HttpError(400, 'Роль должна быть master или admin');
+    if (!['master', 'manager', 'admin'].includes(role)) throw new HttpError(400, 'Роль должна быть master, manager или admin');
 
     const normalizedEmail = email.toLowerCase();
     const exists = await pool.query('SELECT id FROM users WHERE email = $1', [normalizedEmail]);
@@ -58,7 +58,7 @@ export async function updateStaff(req, res, next) {
     const nextFullName = fullName && fullName.trim() ? fullName.trim() : existing.full_name;
     const nextEmail = email ? email.toLowerCase() : existing.email;
     const nextPhone = phone !== undefined ? phone : existing.phone;
-    const nextRole = role && ['master', 'admin'].includes(role) ? role : existing.role;
+    const nextRole = role && ['master', 'manager', 'admin'].includes(role) ? role : existing.role;
     const nextHash = password && password.length >= 6 ? bcrypt.hashSync(password, 10) : existing.password_hash;
 
     if (nextEmail !== existing.email) {

@@ -192,3 +192,43 @@
     width: 100%;
   }
 }
+
+/* Admin tabs */
+.admtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 24px;
+}
+
+.admtab {
+  padding: 10px 0;
+  margin-right: 20px;
+  margin-bottom: -1px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.admtab:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.admtabActive {
+  padding: 10px 0;
+  margin-right: 20px;
+  margin-bottom: -1px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-accent);
+}
+

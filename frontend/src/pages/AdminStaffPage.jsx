@@ -10,6 +10,7 @@ import Spinner from '../components/ui/Spinner.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { roleLabel } from '../utils/format.js';
+import AdminNav from '../components/layout/AdminNav.jsx';
 import styles from './pages.module.css';
 
 const EMPTY_FORM = { fullName: '', email: '', phone: '', role: 'master', password: '' };
@@ -75,6 +76,7 @@ export default function AdminStaffPage() {
 
   return (
     <section className="container">
+      <AdminNav />
       <div className={styles.ashead}>
         <h1>Сотрудники</h1>
         <Button onClick={openCreate}>Добавить сотрудника</Button>
@@ -130,6 +132,7 @@ export default function AdminStaffPage() {
           <Input label="Телефон" value={form.phone} onChange={(e) => update('phone', e.target.value)} />
           <Select label="Роль" value={form.role} onChange={(e) => update('role', e.target.value)}>
             <option value="master">Мастер</option>
+            <option value="manager">Менеджер</option>
             <option value="admin">Администратор</option>
           </Select>
           <Input
