@@ -28,11 +28,11 @@
     docs/       — TZ.md, metrics.md, ux-research.md
     scripts/    — bundle-size.mjs
 
-## HTML-макеты страниц
+## HTML-макеты для Figma
 
-В папке html/ один файл index.html со всеми 14 экранами (для дизайна и импорта в Figma).
-Сверху — переключатель экранов, в шапке — переключение темы. Можно открывать сразу нужный экран:
-html/index.html#master, html/index.html#admin и т. д.
+В корне проекта лежит папка figma-mockups/ — статические макеты всех 14 экранов.
+Откройте figma-mockups/index.html: сверху переключатель экранов, в шапке — светлая/тёмная тема.
+Прямые ссылки: figma-mockups/index.html#home, #services, #master, #admin и т. д.
 
 ## Запуск через Docker
 

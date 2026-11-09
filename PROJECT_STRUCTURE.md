@@ -18,7 +18,7 @@
     │       ├── hooks/        useFetch
     │       ├── pages/        Страницы (по одной на маршрут)
     │       └── utils/
-    ├── html/                 Статические макеты всех экранов (для дизайна/Figma)
+    ├── figma-mockups/        Статические макеты всех экранов (для Figma)
     │   ├── assets/           styles.css, theme.js, switcher.js
     │   └── index.html        Все 14 экранов в одном файле с переключателем
     ├── docs/                 TZ.md, metrics.md, ux-research.md
@@ -40,7 +40,7 @@ CSS-модули объединены по папкам:
 Тяжёлые папки (node_modules, dist, .npmcache, coverage) скрыты в VS Code через .vscode/settings.json,
 поэтому в проводнике виден только исходный код.
 
-## HTML-макеты
+## HTML-макеты для Figma
 
-В html/index.html — все экраны в одном файле. Сверху переключатель, в шапке — тема.
-Прямые ссылки: html/index.html#home, #services, #master, #admin и т. д.
+В figma-mockups/index.html — все экраны в одном файле. Сверху переключатель, в шапке — тема.
+Прямые ссылки: figma-mockups/index.html#home, #services, #master, #admin и т. д.
