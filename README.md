@@ -135,6 +135,21 @@ Frontend на http://localhost:5173 проксирует /api на http://localh
 - VITE_API_URL — адрес backend API для сборки фронтенда.
 - RENDER_DEPLOY_HOOK_URL — deploy hook бэкенда на Render.
 
+## Соответствие требованиям
+
+| Требование | Где реализовано |
+| --- | --- |
+| ТЗ: цели, аудитория, User Stories, Figma | docs/TZ.md |
+| React + Vite, переиспользуемые компоненты | frontend/src (pages, components, hooks, utils) |
+| react-router-dom: 6+ страниц, динамические пути, 404 | frontend/src/App.jsx |
+| loading / error / empty | hooks/useFetch.js, components/ui (Spinner, ErrorState, EmptyState) |
+| Метрики: бандл, FCP/LCP, ре-рендеры + график | docs/metrics.md, docs/metrics-chart.svg |
+| Fullstack REST API | backend/src/routes, backend/src/controllers |
+| PostgreSQL | backend/src/db |
+| Docker | Dockerfile, docker-compose.yml |
+| CI/CD (линт, тесты, деплой) | .github/workflows/ci-cd.yml |
+| UX-исследование (SUS, сценарии, формы) | docs/ux-research.md |
+
 ## Что нужно заполнить перед запуском
 
 - TELEGRAM_BOT_TOKEN — токен бота от @BotFather (без него сайт работает, бот отключён).
