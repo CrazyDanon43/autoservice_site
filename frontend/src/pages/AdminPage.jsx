@@ -112,7 +112,8 @@ export default function AdminPage() {
                   <td>
                     <Badge status={a.status} />
                   </td>
-                  <td className={styles.adcellActions}>
+                  <td>
+                    <div className={styles.adcellActions}>
                     <Link to={'/appointments/' + a.id} className={styles.adopen}>
                       Открыть
                     </Link>
@@ -150,6 +151,7 @@ export default function AdminPage() {
                         Отменить
                       </Button>
                     )}
+                    </div>
                   </td>
                 </tr>
               ))}
