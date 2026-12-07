@@ -1,5 +1,7 @@
 # Деплой
 
+Если Vercel недоступен, используй VPS: см. [DEPLOY_VPS.md](DEPLOY_VPS.md).
+
 Схема: фронтенд — Vercel, бэкенд — Render, база — Render PostgreSQL (или Neon), Telegram-бот работает внутри бэкенда.
 
 ## 0. Сначала отзови токен бота
