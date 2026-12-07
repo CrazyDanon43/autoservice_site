@@ -1,1 +1,0 @@
-import{j as t,o as a,v as o}from"./index-BSwZyKuL.js";function r({status:e}){const s=o(e);return t.jsx("span",{className:[a.bdbadge,a["bd"+s.tone]].filter(Boolean).join(" "),children:s.label})}export{r as B};

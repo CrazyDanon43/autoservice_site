@@ -1,0 +1,1 @@
+import{j as a,o as s}from"./index-CAhxToH0.js";function o({label:n,error:l,id:e,className:i,...t}){return a.jsxs("label",{className:s.fdfield,children:[n&&a.jsx("span",{className:s.fdlabel,children:n}),a.jsx("input",{id:e,className:[s.fdcontrol,l&&s.fdinvalid,i].filter(Boolean).join(" "),...t}),l&&a.jsx("span",{className:s.fderror,children:l})]})}export{o as I};

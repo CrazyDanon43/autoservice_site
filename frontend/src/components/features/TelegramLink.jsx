@@ -56,14 +56,34 @@ export default function TelegramLink() {
             Чтобы получать уведомления и управлять записями, привяжите Telegram. Отправьте боту команду с кодом.
           </p>
           {code ? (
-            <div className={styles.tlcodeBox}>
-              <span className={styles.tlcode}>/start {code}</span>
-              <span className={styles.tlhint}>Код действует 15 минут. Отправьте его боту в Telegram.</span>
-            </div>
+            <>
+              <div className={styles.tlcodeBox}>
+                <span className={styles.tlcode}>/start {code}</span>
+                <span className={styles.tlhint}>Код действует 15 минут. Откройте бота и нажмите «Start» — код подставится.</span>
+              </div>
+              <a
+                className={styles.tgOpen}
+                href={'https://t.me/DanonService_bot?start=' + encodeURIComponent(code)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть бота и привязать
+              </a>
+            </>
           ) : (
-            <Button onClick={handleGenerate} loading={generating}>
-              Получить код
-            </Button>
+            <>
+              <Button onClick={handleGenerate} loading={generating}>
+                Получить код
+              </Button>
+              <a
+                className={styles.tgLink}
+                href="https://t.me/DanonService_bot"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть Telegram-бота
+              </a>
+            </>
           )}
           <div className={styles.tlactions}>
             <Button variant="secondary" size="sm" onClick={checkStatus}>
