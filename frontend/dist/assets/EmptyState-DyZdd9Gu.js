@@ -1,1 +1,0 @@
-import{j as s,o as t}from"./index-DYfA0uDZ.js";function i({title:a="Здесь пока пусто",text:e}){return s.jsxs("div",{className:t.ststate,children:[s.jsx("p",{className:t.sttitle,children:a}),e&&s.jsx("p",{className:t.sttext,children:e})]})}export{i as E};

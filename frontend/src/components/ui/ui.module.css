@@ -193,7 +193,10 @@
   line-height: 1.4;
   border-radius: var(--radius);
   border: 1px solid transparent;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .bdneutral {

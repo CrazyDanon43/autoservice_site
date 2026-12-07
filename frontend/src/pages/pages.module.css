@@ -629,6 +629,10 @@
   font-size: 13px;
 }
 
+.adtable {
+  min-width: 1120px;
+}
+
 .mgtable th,
 .mgtable td,
 .adtable th,
@@ -728,12 +732,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
-  min-width: 240px;
+  flex-wrap: nowrap;
+  min-width: 260px;
+  white-space: nowrap;
 }
 
 .adopen {
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .adassignBox {

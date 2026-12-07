@@ -1,1 +1,0 @@
-import{j as a,o as s}from"./index-DYfA0uDZ.js";function o({label:l,error:e,id:n,className:t,...i}){return a.jsxs("label",{className:s.fdfield,children:[l&&a.jsx("span",{className:s.fdlabel,children:l}),a.jsx("textarea",{id:n,className:[s.fdcontrol,e&&s.fdinvalid,t].filter(Boolean).join(" "),...i}),e&&a.jsx("span",{className:s.fderror,children:e})]})}export{o as T};
