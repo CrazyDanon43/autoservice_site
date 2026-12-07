@@ -77,4 +77,6 @@
 
 ## 7. Figma
 
-FIGMA_URL
+Ссылка на интерактивный макет: [FIGMA_URL].
+
+Пока ссылка не создана, прототип доступен локально: [figma-mockups/all-pages.html](figma-mockups/all-pages.html). Его можно импортировать в Figma через плагин html.to.design или собрать фреймы вручную, после чего вставить ссылку вместо FIGMA_URL.
