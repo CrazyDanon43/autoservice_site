@@ -9,7 +9,11 @@ import { startBot } from './bot/index.js';
 
 const app = express();
 
-app.use(cors({ origin: config.clientOrigin, credentials: true }));
+const allowedOrigins = config.clientOrigin
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
