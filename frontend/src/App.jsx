@@ -19,7 +19,6 @@ const AdminServicesPage = lazy(() => import('./pages/AdminServicesPage.jsx'));
 const ManagerPage = lazy(() => import('./pages/ManagerPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
-// МЕТРИКА: React.lazy + Suspense разбивают бандл на чанки по страницам.
 export default function App() {
   return (
     <Suspense fallback={<div className="page-loading"><Spinner /></div>}>
