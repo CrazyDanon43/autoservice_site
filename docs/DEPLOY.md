@@ -35,6 +35,19 @@ git push -u origin main
 4. Environment Variable: VITE_API_URL = https://<service>.onrender.com/api
 5. Deploy.
 
+### Netlify вместо Vercel
+
+1. New site → Import from Git → выбери репозиторий.
+2. Netlify прочитает netlify.toml в корне (base = frontend, publish = dist).
+3. Environment Variable: VITE_API_URL = https://<service>.onrender.com/api.
+4. Deploy.
+5. После деплоя обнови в Render CLIENT_ORIGIN и FRONTEND_URL на https://<app>.netlify.app и перезапусти сервис.
+
+Если не хочешь подключать Git, можно собрать локально и перетащить папку dist на app.netlify.com/drop:
+
+cd frontend
+VITE_API_URL=https://<service>.onrender.com/api npm run build
+
 ## 4. Свяжи домены
 
 В Render обнови CLIENT_ORIGIN и FRONTEND_URL на фактический URL Vercel и перезапусти сервис. Иначе браузер получит CORS-ошибку.
