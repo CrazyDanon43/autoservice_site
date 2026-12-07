@@ -233,8 +233,14 @@ export function startBot() {
     }
   });
 
-  void bot.start().catch((err) => {
-    console.error('Не удалось запустить бота:', err.message);
-  });
+  const startWithRetry = (attempt) => {
+    bot.start().catch((err) => {
+      console.error('Не удалось запустить бота (' + attempt + '):', err.message);
+      if (attempt < 12) {
+        setTimeout(() => startWithRetry(attempt + 1), 5000);
+      }
+    });
+  };
+  startWithRetry(1);
   return bot;
 }
