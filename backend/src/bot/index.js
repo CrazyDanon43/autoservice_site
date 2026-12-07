@@ -233,6 +233,8 @@ export function startBot() {
     }
   });
 
-  void bot.start();
+  void bot.start().catch((err) => {
+    console.error('Не удалось запустить бота:', err.message);
+  });
   return bot;
 }
